@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+{# Molde comum de todas as páginas: as demais fazem {% extends "base.html" %} e preenchem
+   os blocos titulo, conteudo e scripts. Assim topo, navegação e PWA ficam num só lugar. #}
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <!-- viewport-fit=cover: permite usar as areas seguras do celular (o
+         recorte da camera em cima e a barra de gestos embaixo). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    {# Título da aba: cada página define o bloco "titulo"; o padrão é "Carteira". #}
+    <title>{% block titulo %}Carteira{% endblock %} — Protótipo Financeiro com LLM e RAG</title>
+
+    {# estatico() é uma função global do Jinja (app/main.py) que gera o endereço com ?v=<data do
+       arquivo>: quando o arquivo muda, o endereço muda e o navegador busca a versão nova. #}
+    <link rel="stylesheet" href="{{ estatico('css/estilo.css') }}">
+
+    <!-- Modo claro / escuro. Carregado AQUI, no <head>, de proposito: se
+         estivesse no fim do <body>, quem escolheu o modo escuro veria a tela
+         piscar em branco antes de escurecer. -->
+    <script src="{{ estatico('js/tema.js') }}"></script>
+
+    <!-- ------------------------------------------------------------------
+         APLICATIVO INSTALAVEL (PWA)
+         O manifesto e o service worker ficam na RAIZ do endereco, e nao em
+         /static, porque um service worker so controla as paginas que estao
+         dentro da propria pasta dele.
+    ------------------------------------------------------------------- -->
+    {# theme-color: cor da barra do navegador no celular (tema.js troca no modo escuro).
+       As metas "apple-*" e o apple-touch-icon fazem o mesmo papel do manifesto no iPhone,
+       que usa essas marcas para abrir em tela cheia com nome e ícone próprios. #}
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#059669">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Carteira">
+    <link rel="apple-touch-icon" href="/static/icones/icone-apple-180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/icones/icone-192.png">
+</head>
+
+<body>
+
+    <!-- Todo o sistema vive dentro desta moldura: barra em cima, conteudo
+         rolavel no meio e botoes de navegacao embaixo. -->
+    <div class="app">
+
+        {# Topo fixo: marca à esquerda; botão de tema e seletor de perfil à direita. #}
+        <header class="topo">
+            <div class="cabecalho">
+                <div class="conteudo">
+                    {# A marca leva ao Início mantendo o perfil atual no endereço (?perfil=...),
+                       pois o perfil escolhido vale para todas as páginas. #}
+                    <a class="marca" href="/?perfil={{ perfil_selecionado }}">
+                        <!-- Logotipo: uma carteira com uma nota saindo dela.
+                             O mesmo desenho vira o icone instalado no celular
+                             (ver scripts/gerar_icones.py). -->
+                        {# aria-hidden: desenho decorativo; o nome "Carteira" ao lado já é lido. #}
+                        <span class="marca-logo" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                 stroke-linejoin="round">
+                                <path d="M7.8 7.2 9.2 2.6 17.4 4.9 16 7.2Z" />
+                                <circle cx="13" cy="5.5" r=".8" />
+                                <rect x="2.8" y="7.2" width="18.4" height="12.6" rx="3" />
+                                <circle cx="17.6" cy="13.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                        </span>
+                        <span class="marca-texto">
+                            Carteira <span>LLM + RAG</span>
+                        </span>
+                    </a>
+
+                    <div class="controles-do-topo">
+
+                        <!-- Modo claro / modo escuro. O texto do botao e
+                             escrito por tema.js, porque depende do modo que
+                             estiver valendo no momento. -->
+                        {# Os dois ícones (lua e sol) vão no HTML; o CSS mostra só o do modo para
+                           onde o botão leva. O botão fica escondido até tema.js marcar
+                           a classe "tema-pronto" no <html> (sem JavaScript ele não funcionaria). #}
+                        <button type="button" class="botao-tema" id="botao-tema"
+                                title="Mudar o modo de cor" aria-label="Mudar o modo de cor">
+                            <svg class="icone-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                 aria-hidden="true">
+                                <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8z" />
+                            </svg>
+                            <svg class="icone-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                 aria-hidden="true">
+                                <circle cx="12" cy="12" r="4.2" />
+                                <path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6
+                                         M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" />
+                            </svg>
+                        </button>
+
+                        <!-- Seletor de perfil: trocar o perfil recarrega a pagina atual -->
+                        {# Formulário GET cujo action é a página atual (caminho_atual, de
+                           contexto_base em main.py): ao escolher, onchange envia o formulário
+                           e a mesma página volta com ?perfil=<novo id>, sem botão. #}
+                        <form class="seletor-perfil" method="get" action="{{ caminho_atual }}">
+                            <label for="perfil">Perfil simulado</label>
+                            <select id="perfil" name="perfil" onchange="this.form.submit()">
+                                {# Uma opção por perfil do banco; a do perfil em uso vem marcada. #}
+                                {% for perfil in perfis %}
+                                <option value="{{ perfil.id }}"
+                                        {% if perfil.id==perfil_selecionado %}selected{% endif %}>
+                                    {{ perfil.id }} — {{ perfil.nome }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Aviso de falta de conexao, ligado e desligado por instalar.js -->
+        {# Faixa escondida pelo CSS; instalar.js acrescenta a classe "visivel" quando a rede cai. #}
+        <div class="faixa-offline" id="faixa-offline">
+            Sem conexão — mostrando as telas guardadas no aparelho.
+            Cadastros e perguntas ao assistente voltam quando a conexão retornar.
+        </div>
+
+        <!-- Unica parte que rola -->
+        <div class="tela" id="tela">
+
+            <main class="conteudo">
+
+                <!-- Mensagens de sucesso e de erro (requisito da interface) -->
+                {# "mensagem" e "erro" chegam pelo endereço depois de um redirecionamento
+                   (ex.: ?mensagem=Lançamento cadastrado...) ou pelo contexto da rota.
+                   O Jinja escapa o texto, então nada que venha na URL vira HTML. #}
+                {% if mensagem %}
+                <p class="alerta alerta-sucesso">{{ mensagem }}</p>
+                {% endif %}
+                {% if erro %}
+                <p class="alerta alerta-erro">{{ erro }}</p>
+                {% endif %}
+
+                {# Ponto onde cada página encaixa o seu conteúdo. #}
+                {% block conteudo %}{% endblock %}
+            </main>
+
+        </div>
+
+        <!-- Botoes de navegacao, fixos na parte inferior da tela.
+
+             Os quatro desenhos usam a MESMA caixa (viewBox 24x24) e o mesmo
+             centro (12,12), mas de proposito NAO a mesma medida.
+
+             Dar 16 x 16 a todos foi a primeira tentativa, e o resultado saiu
+             errado: a casa parecia bem maior que as demais. O motivo e que a
+             vista nao compara a caixa que envolve o desenho, e sim a massa da
+             figura - uma silhueta cheia e de base larga, como a casa, pesa
+             mais que um circulo vazado da mesma largura.
+
+             A correcao segue a regra das grades de icone, tomando o circulo
+             como referencia:
+
+                 circulo  (Logs)         16,8 de diametro    100%
+                 quadrado (Inicio)       15,2 x 15,2           90%
+                 retrato  (Lancamentos)  13,4 x 16,8          80% de largura
+                 paisagem (Assistente)   16,8 x 13            80% de altura
+
+             Formas verticais perdem largura, horizontais perdem altura e o
+             quadrado perde as duas; so o circulo usa a medida cheia. -->
+        {# Cada aba leva ?perfil= para manter o perfil ao navegar. A classe "ativo" destaca a
+           aba da página atual, conforme a variável "pagina" que cada rota envia. #}
+        <nav class="menu">
+            <div class="conteudo">
+                {# Aba Início (ícone de casa). #}
+                <a href="/?perfil={{ perfil_selecionado }}" class="{% if pagina == 'inicio' %}ativo{% endif %}">
+                    <span class="icone-aba">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4.4 11.4 12 4.4l7.6 7" />
+                            <path d="M6.3 10V19.6h11.4V10" />
+                        </svg>
+                    </span>
+                    <span>Início</span>
+                </a>
+
+                {# Aba Lançamentos (ícone de folha com linhas); também ativa no formulário. #}
+                <a href="/lancamentos?perfil={{ perfil_selecionado }}"
+                   class="{% if pagina == 'lancamentos' %}ativo{% endif %}">
+                    <span class="icone-aba">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="5.3" y="3.6" width="13.4" height="16.8" rx="2.7" />
+                            <path d="M8.3 8.8h7.4M8.3 12.4h7.4M8.3 16h4.6" />
+                        </svg>
+                    </span>
+                    <span>Lançamentos</span>
+                </a>
+
+                {# Aba Assistente (balão de conversa). #}
+                <a href="/assistente?perfil={{ perfil_selecionado }}"
+                   class="{% if pagina == 'assistente' %}ativo{% endif %}">
+                    <span class="icone-aba">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3.6" y="4.2" width="16.8" height="13" rx="3.6" />
+                            <path d="M8.6 17.2v3l4.2-3" />
+                            <circle cx="8.6" cy="10.7" r="1.1" fill="currentColor" stroke="none" />
+                            <circle cx="12" cy="10.7" r="1.1" fill="currentColor" stroke="none" />
+                            <circle cx="15.4" cy="10.7" r="1.1" fill="currentColor" stroke="none" />
+                        </svg>
+                    </span>
+                    <span>Assistente</span>
+                </a>
+
+                {# Aba Logs (relógio com seta de histórico); também ativa no detalhe de um log. #}
+                <a href="/logs?perfil={{ perfil_selecionado }}" class="{% if pagina == 'logs' %}ativo{% endif %}">
+                    <span class="icone-aba">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3.6 12a8.4 8.4 0 1 0 8.4-8.4 9.14 9.14 0 0 0-6.29 2.56L3.6 8.26" />
+                            <path d="M3.6 3.6v4.66h4.66" />
+                            <path d="M12 7.34V12l3.74 1.87" />
+                        </svg>
+                    </span>
+                    <span>Logs</span>
+                </a>
+            </div>
+        </nav>
+
+    </div>
+
+    <!-- Registro do service worker: e ele que guarda as telas no aparelho e
+         permite abrir o aplicativo sem conexao. -->
+    {# instalar.js também liga a faixa de "sem conexão". Fica no fim do <body> porque não
+       muda a aparência inicial da página, ao contrário de tema.js. #}
+    <script src="{{ estatico('js/instalar.js') }}"></script>
+
+    {# Cada página acrescenta aqui os seus scripts (gráficos, app.js), só onde forem usados. #}
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

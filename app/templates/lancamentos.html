@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{# Página de listagem dos lançamentos do perfil (rota /lancamentos em app/main.py), com filtros,
+   totais do que está sendo exibido e as ações de editar e excluir. #}
+
+{% block titulo %}Lançamentos{% endblock %}
+
+{% block conteudo %}
+
+<!-- Filtros simples (mes, tipo e categoria) -->
+{# Formulário GET: os filtros vão no endereço (?mes=...&tipo=...), então a tela filtrada pode
+   ser recarregada ou guardada pelo service worker. O campo oculto mantém o perfil do topo. #}
+<form class="filtros" method="get" action="/lancamentos">
+    <input type="hidden" name="perfil" value="{{ perfil.id }}">
+
+    {# Mês: opção vazia = todos; as demais são os meses com lançamentos do perfil. A opção
+       igual ao filtro atual vem marcada, para a tela mostrar o filtro em uso. #}
+    <div class="campo">
+        <label for="mes">Mês</label>
+        <select id="mes" name="mes">
+            <option value="">Todos os meses</option>
+            {% for mes in meses %}
+            <option value="{{ mes }}" {% if mes==mes_filtro %}selected{% endif %}>
+                {{ mes | mes_por_extenso }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    {# Tipo: vazio mostra os dois; receita ou despesa restringem a lista. #}
+    <div class="campo">
+        <label for="tipo">Tipo</label>
+        <select id="tipo" name="tipo">
+            <option value="">Receitas e despesas</option>
+            <option value="receita" {% if tipo_filtro=='receita' %}selected{% endif %}>Somente receitas</option>
+            <option value="despesa" {% if tipo_filtro=='despesa' %}selected{% endif %}>Somente despesas</option>
+        </select>
+    </div>
+
+    {# Categoria: o valor enviado é o id; o nome é só o que aparece na tela. #}
+    <div class="campo">
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria">
+            <option value="">Todas as categorias</option>
+            {% for categoria in categorias %}
+            <option value="{{ categoria.id }}" {% if categoria.id==categoria_filtro %}selected{% endif %}>
+                {{ categoria.nome }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    {# "Limpar" é um link para a página sem filtros (só com o perfil), não um reset do form. #}
+    <div class="campo campo-botoes">
+        <button type="submit" class="botao">Filtrar</button>
+        <a class="botao secundario" href="/lancamentos?perfil={{ perfil.id }}">Limpar</a>
+    </div>
+</form>
+
+{# Contagem e totais APENAS dos lançamentos exibidos (somados em main.py), para conferência
+   rápida do filtro; o filtro "length" conta os itens da lista. #}
+<div class="barra-resultado">
+    <p>
+        <strong>{{ lancamentos | length }}</strong> lançamento(s) encontrado(s) &middot;
+        receitas {{ total_receitas_filtro | moeda }} &middot;
+        despesas {{ total_despesas_filtro | moeda }}
+    </p>
+    <a class="botao" href="/lancamentos/novo?perfil={{ perfil.id }}">+ Novo lançamento</a>
+</div>
+
+{# Tabela dos lançamentos. data-titulo dá o rótulo de cada célula quando, no celular, o CSS
+   transforma cada linha em um cartão. #}
+<div class="tabela-rolagem">
+    <table>
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Descrição</th>
+                <th>Categoria</th>
+                <th>Tipo</th>
+                <th class="direita">Valor</th>
+                <th class="direita">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {# Uma linha por lançamento; data_br converte a data ISO para DD/MM/AAAA (RNF11). #}
+            {% for lancamento in lancamentos %}
+            <tr>
+                <td data-titulo="Data">{{ lancamento.data | data_br }}</td>
+                <td data-titulo="Descrição">{{ lancamento.descricao }}</td>
+                <td data-titulo="Categoria">{{ lancamento.categoria_nome }}</td>
+                {# A etiqueta ganha a classe etiqueta-receita ou etiqueta-despesa (cor pelo CSS). #}
+                <td data-titulo="Tipo">
+                    <span class="etiqueta etiqueta-{{ lancamento.tipo }}">{{ lancamento.tipo }}</span>
+                </td>
+                {# Valor sempre positivo no banco; a cor (verde/vermelho) indica se entra ou sai. #}
+                <td data-titulo="Valor"
+                    class="direita {% if lancamento.tipo == 'receita' %}positivo{% else %}negativo{% endif %}">
+                    {{ lancamento.valor | moeda }}
+                </td>
+                <td data-titulo="Ações" class="direita acoes">
+                    {# Editar é um link GET para o formulário preenchido, levando o perfil junto. #}
+                    <a href="/lancamentos/{{ lancamento.id }}/editar?perfil={{ perfil.id }}">Editar</a>
+                    <!-- Excluir usa POST porque altera dados; o confirm evita exclusao acidental -->
+                    {# confirm() mostra a pergunta nativa do navegador; se o usuário cancelar, o
+                       "return false" impede o envio. A descrição vai num atributo data- (escapado
+                       pelo Jinja2) e é lida com this.dataset: assim um apóstrofo ou aspas na
+                       descrição (ex.: "Pão d'Água") não quebra o JavaScript, o que faria o
+                       formulário ser enviado SEM a confirmação. perfil_id oculto: o servidor
+                       volta para a lista do mesmo perfil depois de excluir. #}
+                    <form method="post" action="/lancamentos/{{ lancamento.id }}/excluir"
+                          data-descricao="{{ lancamento.descricao }}"
+                          onsubmit="return confirm('Excluir o lançamento &quot;' + this.dataset.descricao + '&quot;?');">
+                        <input type="hidden" name="perfil_id" value="{{ perfil.id }}">
+                        <button type="submit" class="link-perigo">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+            {# {% else %} do laço: roda quando nenhum lançamento passou pelos filtros. #}
+            {% else %}
+            <tr>
+                <td colspan="6">Nenhum lançamento encontrado com os filtros escolhidos.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

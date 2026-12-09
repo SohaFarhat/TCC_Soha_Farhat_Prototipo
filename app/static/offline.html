@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Sem conexão — Carteira</title>
+    <meta name="theme-color" content="#059669">
+    <!-- HTML estático: não passa pelo Jinja2, por isso os endereços são fixos e sem a marca
+         de versão (?v=...). Este /static/css/estilo.css sem marca é o que o sw.js guarda na
+         instalação (lista ARQUIVOS_FIXOS); trocar a VERSAO do sw.js atualiza essa cópia. -->
+    <link rel="stylesheet" href="/static/css/estilo.css">
+    <!-- tema.js aplica o modo claro/escuro escolhido antes de a tela aparecer. Este endereço
+         sem marca está na lista ARQUIVOS_FIXOS do sw.js, então fica guardado desde a
+         instalação e funciona sem conexão. -->
+    <script src="/static/js/tema.js"></script>
+    <link rel="apple-touch-icon" href="/static/icones/icone-apple-180.png">
+</head>
+
+<!--
+    Tela mostrada pelo service worker quando o aparelho esta sem conexao e a
+    pagina pedida ainda nao tinha sido visitada nenhuma vez. As telas ja
+    visitadas continuam abrindo normalmente, direto do aparelho.
+-->
+
+<body>
+
+    <!-- Mesma moldura e mesmas classes das outras telas, reaproveitando o estilo.css. -->
+    <div class="app">
+
+        <!-- Topo simplificado: só a marca (como <span>, não link), sem botão de tema e sem
+             seletor de perfil; trocar de perfil exigiria o servidor. -->
+        <header class="topo">
+            <div class="cabecalho">
+                <div class="conteudo">
+                    <span class="marca">
+                        <span class="marca-logo" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                 stroke-linejoin="round">
+                                <path d="M7.8 7.2 9.2 2.6 17.4 4.9 16 7.2Z" />
+                                <circle cx="13" cy="5.5" r=".8" />
+                                <rect x="2.8" y="7.2" width="18.4" height="12.6" rx="3" />
+                                <circle cx="17.6" cy="13.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                        </span>
+                        <span class="marca-texto">
+                            Carteira <span>LLM + RAG</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- A faixa já vem com a classe "visivel": esta tela só é mostrada sem conexão, então
+             não é preciso JavaScript para ligá-la. -->
+        <div class="faixa-offline visivel">
+            Sem conexão com o servidor.
+        </div>
+
+        <div class="tela">
+            <main class="conteudo">
+
+                <!-- Explica o ocorrido: a tela pedida nunca foi visitada, então não há cópia. -->
+                <h1>Esta tela ainda não foi guardada</h1>
+                <p class="descricao-perfil">
+                    O aplicativo está aberto sem conexão. As telas que você já visitou continuam
+                    disponíveis no aparelho, mas esta aqui ainda não tinha sido carregada nenhuma vez.
+                </p>
+
+                <!-- Explica por que a arquitetura exige o servidor (cálculos, banco, RAG, LLM). -->
+                <div class="aviso-ia">
+                    <strong>Por que parte do sistema precisa de conexão:</strong> os valores são
+                    calculados pelo módulo determinístico em Python, sobre o banco SQLite, e as
+                    respostas do assistente dependem do índice vetorial e do modelo de linguagem.
+                    Tudo isso roda no servidor. Sem conexão o aplicativo abre e mostra o que já foi
+                    visto, mas não cadastra lançamentos nem gera respostas novas.
+                </div>
+
+                <h2>O que fazer</h2>
+                <ul>
+                    <li>Confira a internet do aparelho.</li>
+                    <li>Verifique se o servidor (<code>uvicorn app.main:app</code>) continua rodando.</li>
+                    <li>Toque em <strong>Tentar de novo</strong> quando a conexão voltar.</li>
+                </ul>
+
+                <!-- Link simples para o Início: uma nova navegação faz o service worker tentar a
+                     rede de novo. -->
+                <div class="acoes-rapidas">
+                    <a class="botao" href="/">Tentar de novo</a>
+                </div>
+
+            </main>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+{# Detalhe de um log (rota /logs/{id}): reúne tudo o que produziu a resposta, para que ela
+   possa ser reconstituída e conferida. Os dados vêm de app/logs.py. #}
+
+{% block titulo %}Log #{{ consulta.id }}{% endblock %}
+
+{% block conteudo %}
+
+<h1>Log #{{ consulta.id }}</h1>
+<p class="descricao-perfil">
+    Registro completo da consulta. Todos os elementos que produziram a resposta
+    estão abaixo, o que permite reconstruí-la e conferi-la.
+</p>
+
+{# Volta para a lista mantendo o perfil em uso. #}
+<p><a href="/logs?perfil={{ perfil_selecionado }}">&larr; voltar para a lista de logs</a></p>
+
+<!-- ----------------------------------------------------------------------
+     1. IDENTIFICACAO DA CONSULTA
+------------------------------------------------------------------------ -->
+{# Tabela vertical: cada linha tem o nome do campo (<th>) e o valor (<td>). No celular o CSS
+   esconde o <th> e mostra o rótulo guardado em data-titulo. #}
+<h2>Identificação</h2>
+<div class="tabela-rolagem">
+    <table>
+        <tbody>
+            <tr>
+                <th>Identificador do log</th>
+                <td data-titulo="Identificador">{{ consulta.id }}</td>
+            </tr>
+            <tr>
+                <th>Data e hora</th>
+                <td data-titulo="Data e hora">{{ consulta.data_hora | data_hora_br }}</td>
+            </tr>
+            <tr>
+                <th>Perfil utilizado</th>
+                <td data-titulo="Perfil">{{ consulta.perfil_id }} — {{ consulta.perfil_nome }}</td>
+            </tr>
+            <tr>
+                <th>Pergunta</th>
+                <td data-titulo="Pergunta">{{ consulta.pergunta }}</td>
+            </tr>
+            <tr>
+                <th>Tipo de consulta identificado</th>
+                <td data-titulo="Tipo"><code>{{ consulta.tipo_consulta }}</code></td>
+            </tr>
+            {# Período e origem são campos mais novos: o "or" do Jinja mostra um texto
+               explicativo quando a consulta é antiga e o campo está vazio. #}
+            <tr>
+                <th>Período considerado</th>
+                <td data-titulo="Período">
+                    {{ consulta.periodo_considerado or "não registrado (consulta anterior a este campo)" }}
+                </td>
+            </tr>
+            <tr>
+                <th>Origem da resposta</th>
+                <td data-titulo="Origem">
+                    {{ consulta.origem_resposta or "não registrada (consulta anterior a este campo)" }}
+                </td>
+            </tr>
+            {# O tempo vem formatado pelo filtro "segundos"; a nota diz o que entra na medida. #}
+            <tr>
+                <th>Tempo de resposta</th>
+                <td data-titulo="Tempo">{{ consulta.tempo_resposta | segundos }}
+                    <small>(da classificação da pergunta até a composição da resposta;
+                    não inclui gravação do log nem exibição na tela)</small></td>
+            </tr>
+            {# Mostra a mensagem de erro gravada, em vermelho, ou "nenhum". #}
+            <tr>
+                <th>Erros ocorridos</th>
+                <td data-titulo="Erros">
+                    {% if consulta.erro %}
+                    <span class="negativo">{{ consulta.erro }}</span>
+                    {% else %}
+                    nenhum
+                    {% endif %}
+                </td>
+            </tr>
+            {# log_completo é calculado em main.py por logs.log_esta_completo(consulta). #}
+            <tr>
+                <th>Log completo</th>
+                <td data-titulo="Log completo">
+                    {% if log_completo %}
+                    <span class="criterio-ok">sim — todos os campos obrigatórios preenchidos</span>
+                    {% else %}
+                    <span class="criterio-falhou">não</span>
+                    {% endif %}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ----------------------------------------------------------------------
+     2. PARAMETROS DO LLM E DO RAG
+------------------------------------------------------------------------ -->
+{# Parâmetros gravados no próprio log, não os da configuração atual. #}
+<h2>Parâmetros utilizados</h2>
+<div class="metadados">
+    <span class="metadado">Provedor: {{ consulta.llm_provedor }}</span>
+    <span class="metadado">Modelo: {{ consulta.llm_modelo }}</span>
+    <span class="metadado">Temperatura: {{ consulta.llm_temperatura }}</span>
+    <span class="metadado">top-k: {{ consulta.top_k }}</span>
+</div>
+
+{# Prompt de sistema realmente usado: main.py lê o arquivo da versão gravada no log
+   (versao_prompt), e não necessariamente o prompt atual. <details> deixa o texto longo
+   recolhido até o usuário abrir. #}
+<details class="bloco">
+    <summary>Texto do prompt de sistema usado nesta consulta</summary>
+    <pre class="json">{{ texto_do_prompt }}</pre>
+</details>
+
+{# Configuração da recuperação: em consultas antigas o campo não existe, e a página diz isso
+   em vez de mostrar a configuração atual como se fosse a usada. #}
+<details class="bloco">
+    <summary>Configuração da recuperação registrada nesta consulta</summary>
+    {% if consulta.config_recuperacao %}
+    <pre class="json">{{ consulta.config_recuperacao }}</pre>
+    {% else %}
+    <p>Não registrada: consulta anterior à inclusão deste campo. A configuração
+       atual não é atribuída a registros antigos.</p>
+    {% endif %}
+</details>
+
+{# Verificação do complemento do LLM: só aparece quando foi gravada nesta consulta. #}
+{% if consulta.verificacao_resposta %}
+<details class="bloco">
+    <summary>Verificação do complemento do LLM</summary>
+    <pre class="json">{{ consulta.verificacao_resposta }}</pre>
+</details>
+{% endif %}
+
+<!-- ----------------------------------------------------------------------
+     3. CALCULO DETERMINISTICO
+------------------------------------------------------------------------ -->
+{# Função(ões) de cálculo chamada(s) e o resultado gravado em JSON, exibido em <pre>. #}
+<h2>Cálculo determinístico executado</h2>
+<p class="descricao-perfil">
+    Estes números foram produzidos por <code>app/calculos.py</code>, em SQL e
+    Python. A inteligência artificial não os calculou.
+</p>
+<p><strong>Função(ões) chamada(s):</strong> <code>{{ consulta.calculo_executado }}</code></p>
+<pre class="json">{{ consulta.resultado_deterministico }}</pre>
+
+<!-- ----------------------------------------------------------------------
+     4. CHUNKS RECUPERADOS
+------------------------------------------------------------------------ -->
+<h2>Trechos recuperados ({{ chunks | length }})</h2>
+
+{# Um cartão por trecho gravado com a consulta. Na busca híbrida (pontuacao_rrf preenchida)
+   aparecem também BM25, RRF e as posições em cada busca; em consultas antigas, só a
+   similaridade. A barra recebe a similaridade crua em data-similaridade. #}
+{% for chunk in chunks %}
+<div class="chunk">
+    <div class="chunk-cabecalho">
+        <span><strong>{{ chunk.posicao }}º</strong> — {{ chunk.documento }}
+              <code>{{ chunk.chunk_id }}</code></span>
+        <span>similaridade cosseno (vetorial): {{ chunk.similaridade }}
+            {% if chunk.pontuacao_rrf is not none %}
+            · BM25: {{ chunk.pontuacao_bm25 }} · RRF (ordem): {{ chunk.pontuacao_rrf }}
+            · posições semântica/lexical: {{ chunk.posicao_semantica }}/{{ chunk.posicao_lexical }}
+            {% endif %}</span>
+    </div>
+    <p class="chunk-texto">{{ chunk.texto }}</p>
+    <div class="barra-similaridade">
+        <span data-similaridade="{{ chunk.similaridade }}"></span>
+    </div>
+</div>
+{% else %}
+<p>Nenhum trecho foi recuperado nesta consulta.</p>
+{% endfor %}
+{# A explicação de como ler as pontuações só aparece quando há trechos. #}
+{% if chunks %}
+<p class="descricao-perfil">
+    A similaridade do cosseno mede a proximidade entre os vetores da pergunta e
+    do trecho; não é probabilidade nem percentual de certeza (a barra é apenas
+    visual). Na busca híbrida, a ordem é definida pelo escore RRF, que combina
+    as posições semântica e lexical (BM25). Em consultas antigas só a
+    similaridade foi registrada.
+</p>
+{% endif %}
+
+{# Script embutido que desenha as barras: converte a similaridade (0 a 1) em percentual,
+   limitado entre 0 e 100, com uma casa decimal; valor não numérico vira 0%. Esta página não
+   carrega app.js, por isso o código está aqui, logo depois das barras. #}
+<script>
+    document.querySelectorAll(".barra-similaridade span").forEach(function (barra) {
+        const similaridade = Number(barra.dataset.similaridade);
+
+        const percentual = Number.isFinite(similaridade)
+            ? Math.max(0, Math.min(100, similaridade * 100))
+            : 0;
+
+        barra.style.width = percentual.toFixed(1) + "%";
+    });
+</script>
+
+<!-- ----------------------------------------------------------------------
+     5. RESPOSTA FINAL
+------------------------------------------------------------------------ -->
+{# Mesma resposta exibida ao usuário, com o filtro "negrito" que escapa o HTML antes de
+   aplicar o **negrito**. #}
+<h2>Resposta final apresentada ao usuário</h2>
+{% if consulta.resposta %}
+<div class="resposta-assistente">{{ consulta.resposta | negrito }}</div>
+{% else %}
+<p class="alerta alerta-erro">Nenhuma resposta foi gerada nesta consulta.</p>
+{% endif %}
+<p class="descricao-perfil">
+    O raciocínio interno do modelo não é registrado: blocos
+    <code>&lt;think&gt;</code> são removidos antes da exibição e da gravação.
+</p>
+
+{% endblock %}

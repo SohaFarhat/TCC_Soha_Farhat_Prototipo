@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+{# Página Início (rota "/" em app/main.py): cartões com totais, janelas de detalhe, gráficos e
+   tabelas. Herda topo, navegação e scripts comuns de base.html. #}
+
+{% block titulo %}Início{% endblock %}
+
+{% block conteudo %}
+
+<!-- ----------------------------------------------------------------------
+     CARTOES COM OS TOTAIS
+     Todos os numeros vem de app/calculos.py (modulo deterministico).
+------------------------------------------------------------------------ -->
+{# Os filtros "moeda" e "percentual" (app/formatos.py) mostram R$ 1.234,50 e 43,3%, no padrão
+   brasileiro (RNF11), sem repetir formatação no HTML. #}
+<h2>Totais do período</h2>
+<p class="dica-cartoes">Toque em um cartão para ver como o valor foi calculado.</p>
+<section class="cartoes">
+
+    {# Cada cartão clicável é um <article> com role="button" e tabindex="0", para ser
+       anunciado como botão e alcançável pelo teclado; aria-haspopup avisa que abre uma
+       janela. data-abre guarda o id do <dialog> que app.js abre ao tocar no cartão. #}
+    <article class="cartao cartao-clicavel" role="button" tabindex="0"
+             aria-haspopup="dialog" data-abre="detalhe-receitas">
+        <h3>Total de receitas</h3>
+        <p class="valor positivo">{{ totais_periodo.receitas | moeda }}</p>
+        <p class="detalhe">Média de {{ media_mensal.receitas | moeda }} por mês</p>
+    </article>
+
+    <article class="cartao cartao-clicavel" role="button" tabindex="0"
+             aria-haspopup="dialog" data-abre="detalhe-despesas">
+        <h3>Total de despesas</h3>
+        <p class="valor negativo">{{ totais_periodo.despesas | moeda }}</p>
+        <p class="detalhe">Média de {{ media_mensal.despesas | moeda }} por mês</p>
+    </article>
+
+    {# Saldo: a cor (classe positivo/negativo) depende do sinal do valor. #}
+    <article class="cartao cartao-clicavel" role="button" tabindex="0"
+             aria-haspopup="dialog" data-abre="detalhe-saldo">
+        <h3>Saldo</h3>
+        <p class="valor {% if totais_periodo.saldo >= 0 %}positivo{% else %}negativo{% endif %}">
+            {{ totais_periodo.saldo | moeda }}
+        </p>
+        {# O percentual vem como None quando não há receitas (divisão por zero); nesse caso
+           mostra um texto em vez de um número sem sentido. #}
+        <p class="detalhe">
+            {% if comprometimento.percentual_comprometido is not none %}
+            As despesas consumiram {{ comprometimento.percentual_comprometido | percentual }} da renda
+            {% else %}
+            Sem receitas no período
+            {% endif %}
+        </p>
+    </article>
+
+    {# Maior categoria: só vira clicável (e só ganha data-abre) quando existe despesa,
+       porque a janela de detalhe correspondente só é criada nesse caso. #}
+    <article class="cartao{% if maior_categoria %} cartao-clicavel{% endif %}"
+             {% if maior_categoria %}role="button" tabindex="0" aria-haspopup="dialog"
+             data-abre="detalhe-maior-categoria"{% endif %}>
+        {# mes_referencia: mês mais recente com lançamentos; mes_por_extenso dá "junho de 2025". #}
+        <h3>Maior categoria de gasto{% if mes_referencia %} ({{ mes_referencia | mes_por_extenso }}){% endif %}</h3>
+        {% if maior_categoria %}
+        <p class="valor">{{ maior_categoria.categoria }}</p>
+        <p class="detalhe">
+            {{ maior_categoria.total | moeda }} ({{ maior_categoria.percentual | percentual }} das despesas)
+        </p>
+        {% else %}
+        <p class="valor">—</p>
+        <p class="detalhe">Nenhuma despesa registrada</p>
+        {% endif %}
+    </article>
+
+</section>
+
+<!-- ----------------------------------------------------------------------
+     DETALHES DOS CARTOES
+     Janelas abertas ao tocar em cada cartao. Mostram os valores somados e
+     as contas feitas para chegar ao numero do cartao. Os valores vem das
+     mesmas funcoes de app/calculos.py usadas nos cartoes.
+------------------------------------------------------------------------ -->
+{# Texto do período ("janeiro de 2025 a junho de 2025") montado uma vez com {% set %} e
+   reaproveitado nas janelas; o operador ~ concatena textos no Jinja. #}
+{% set periodo_texto = (primeiro_mes | mes_por_extenso) ~ " a " ~ (mes_referencia | mes_por_extenso) %}
+
+{# Janela de detalhe das RECEITAS. <dialog> nativo: o navegador cuida do fundo escurecido
+   (::backdrop), do foco e da tecla Esc. aria-labelledby liga a janela ao seu título, que
+   é o nome anunciado pelo leitor de tela. #}
+<dialog class="detalhe-calculo" id="detalhe-receitas" aria-labelledby="titulo-detalhe-receitas">
+    {# O botão × tem o atributo data-fechar, que app.js usa para fechar a janela. #}
+    <div class="detalhe-cabecalho">
+        <h2 id="titulo-detalhe-receitas">Total de receitas</h2>
+        <button type="button" class="detalhe-fechar" data-fechar aria-label="Fechar">&times;</button>
+    </div>
+    <p class="detalhe-explicacao">
+        Soma de todos os lançamentos do tipo <strong>receita</strong> do perfil, de
+        {{ periodo_texto }}. Receita é todo dinheiro que entrou no período.
+    </p>
+
+    {# Uma linha por mês (resumo_mensal) e, por último, a linha do total, que é a soma delas. #}
+    <h3>Mês a mês</h3>
+    <ul class="linhas-conta">
+        {% for linha in resumo_mensal %}
+        <li><span>{{ linha.mes | mes_por_extenso }}</span><span>{{ linha.receitas | moeda }}</span></li>
+        {% endfor %}
+        <li class="linha-total"><span>Total de receitas</span><span class="positivo">{{ totais_periodo.receitas | moeda }}</span></li>
+    </ul>
+
+    {# Mesma soma, agora dividida por categoria, com a participação de cada uma. #}
+    <h3>Por categoria</h3>
+    <ul class="linhas-conta">
+        {% for item in detalhes.receitas_por_categoria %}
+        <li><span>{{ item.categoria }} <small>({{ item.percentual | percentual }})</small></span><span>{{ item.total | moeda }}</span></li>
+        {% endfor %}
+    </ul>
+
+    {# A conta da média mostrada no cartão, com os números reais usados nela. #}
+    <p class="formula">
+        Média mensal = {{ totais_periodo.receitas | moeda }} ÷ {{ media_mensal.quantidade_meses }} meses
+        = <strong>{{ media_mensal.receitas | moeda }}</strong>
+    </p>
+    <p class="detalhe-rodape">Valores calculados pelo sistema a partir dos lançamentos registrados, sem uso de IA.</p>
+</dialog>
+
+{# Janela de detalhe das DESPESAS: mesma estrutura da janela de receitas. #}
+<dialog class="detalhe-calculo" id="detalhe-despesas" aria-labelledby="titulo-detalhe-despesas">
+    <div class="detalhe-cabecalho">
+        <h2 id="titulo-detalhe-despesas">Total de despesas</h2>
+        <button type="button" class="detalhe-fechar" data-fechar aria-label="Fechar">&times;</button>
+    </div>
+    <p class="detalhe-explicacao">
+        Soma de todos os lançamentos do tipo <strong>despesa</strong> do perfil, de
+        {{ periodo_texto }}. Despesa é todo dinheiro que saiu no período.
+    </p>
+
+    {# Despesas de cada mês e, por último, o total do período. #}
+    <h3>Mês a mês</h3>
+    <ul class="linhas-conta">
+        {% for linha in resumo_mensal %}
+        <li><span>{{ linha.mes | mes_por_extenso }}</span><span>{{ linha.despesas | moeda }}</span></li>
+        {% endfor %}
+        <li class="linha-total"><span>Total de despesas</span><span class="negativo">{{ totais_periodo.despesas | moeda }}</span></li>
+    </ul>
+
+    {# Despesas do período agrupadas por categoria, com o percentual de cada uma. #}
+    <h3>Por categoria</h3>
+    <ul class="linhas-conta">
+        {% for item in detalhes.despesas_por_categoria %}
+        <li><span>{{ item.categoria }} <small>({{ item.percentual | percentual }})</small></span><span>{{ item.total | moeda }}</span></li>
+        {% endfor %}
+    </ul>
+
+    <p class="formula">
+        Média mensal = {{ totais_periodo.despesas | moeda }} ÷ {{ media_mensal.quantidade_meses }} meses
+        = <strong>{{ media_mensal.despesas | moeda }}</strong>
+    </p>
+    <p class="detalhe-rodape">Valores calculados pelo sistema a partir dos lançamentos registrados, sem uso de IA.</p>
+</dialog>
+
+{# Janela de detalhe do SALDO: a fórmula receitas − despesas e o saldo de cada mês. #}
+<dialog class="detalhe-calculo" id="detalhe-saldo" aria-labelledby="titulo-detalhe-saldo">
+    <div class="detalhe-cabecalho">
+        <h2 id="titulo-detalhe-saldo">Saldo</h2>
+        <button type="button" class="detalhe-fechar" data-fechar aria-label="Fechar">&times;</button>
+    </div>
+    <p class="detalhe-explicacao">
+        O saldo é a diferença entre tudo o que entrou e tudo o que saiu, de
+        {{ periodo_texto }}. Positivo: sobrou dinheiro. Negativo: as despesas
+        superaram as receitas (déficit).
+    </p>
+
+    {# Conta do saldo total; o resultado ganha cor verde ou vermelha conforme o sinal. #}
+    <p class="formula">
+        {{ totais_periodo.receitas | moeda }} (receitas)
+        − {{ totais_periodo.despesas | moeda }} (despesas)
+        = <strong class="{% if totais_periodo.saldo >= 0 %}positivo{% else %}negativo{% endif %}">{{ totais_periodo.saldo | moeda }}</strong>
+    </p>
+
+    {# Lista em três colunas (linhas-tres): mês, a conta feita e o saldo do mês. #}
+    <h3>Saldo de cada mês</h3>
+    <ul class="linhas-conta linhas-tres">
+        <li class="linha-titulo"><span>Mês</span><span>Receitas − despesas</span><span>Saldo</span></li>
+        {% for linha in resumo_mensal %}
+        <li>
+            <span>{{ linha.mes | mes_por_extenso }}</span>
+            <span>{{ linha.receitas | moeda }} − {{ linha.despesas | moeda }}</span>
+            <span class="{% if linha.saldo >= 0 %}positivo{% else %}negativo{% endif %}">{{ linha.saldo | moeda }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+
+    {# Comprometimento da renda: só aparece quando há receitas, pois sem elas a divisão
+       não existe (o percentual vem como None). em_deficit escolhe a frase final. #}
+    {% if comprometimento.percentual_comprometido is not none %}
+    <h3>Quanto da renda as despesas consumiram</h3>
+    <p class="formula">
+        {{ comprometimento.despesas | moeda }} ÷ {{ comprometimento.receitas | moeda }} × 100
+        = <strong>{{ comprometimento.percentual_comprometido | percentual }}</strong>
+    </p>
+    <p class="detalhe-explicacao">
+        {% if comprometimento.em_deficit %}
+        As despesas superaram as receitas: o período fechou em déficit.
+        {% else %}
+        As despesas couberam na renda do período.
+        {% endif %}
+    </p>
+    {% endif %}
+    <p class="detalhe-rodape">Valores calculados pelo sistema a partir dos lançamentos registrados, sem uso de IA.</p>
+</dialog>
+
+{# Janela da MAIOR CATEGORIA: só existe quando há despesas (o cartão também só fica
+   clicável nesse caso). Mostra o ranking das categorias do mês e os lançamentos da maior. #}
+{% if maior_categoria %}
+<dialog class="detalhe-calculo" id="detalhe-maior-categoria" aria-labelledby="titulo-detalhe-maior-categoria">
+    <div class="detalhe-cabecalho">
+        <h2 id="titulo-detalhe-maior-categoria">Maior categoria de gasto</h2>
+        <button type="button" class="detalhe-fechar" data-fechar aria-label="Fechar">&times;</button>
+    </div>
+    <p class="detalhe-explicacao">
+        As despesas de {{ mes_referencia | mes_por_extenso }} (mês mais recente com
+        lançamentos) foram somadas por categoria. A maior soma foi
+        <strong>{{ maior_categoria.categoria }}</strong>.
+    </p>
+
+    {# Categorias do mês de referência. loop.first marca a primeira linha com destaque: é a
+       maior categoria, porque a lista já vem ordenada do maior para o menor total. #}
+    <h3>Despesas de {{ mes_referencia | mes_por_extenso }} por categoria</h3>
+    <ul class="linhas-conta">
+        {% for item in detalhes.categorias_mes_referencia %}
+        <li{% if loop.first %} class="linha-destaque"{% endif %}><span>{{ item.categoria }} <small>({{ item.percentual | percentual }})</small></span><span>{{ item.total | moeda }}</span></li>
+        {% endfor %}
+        <li class="linha-total"><span>Total de despesas do mês</span><span class="negativo">{{ detalhes.despesas_mes_referencia | moeda }}</span></li>
+    </ul>
+
+    {# Conta do percentual exibido no cartão. #}
+    <p class="formula">
+        {{ maior_categoria.total | moeda }} ÷ {{ detalhes.despesas_mes_referencia | moeda }} × 100
+        = <strong>{{ maior_categoria.percentual | percentual }}</strong> das despesas do mês
+    </p>
+
+    {# Lançamentos individuais que formam o total da categoria (buscados em main.py com
+       crud.listar_lancamentos); data_br mostra a data como DD/MM/AAAA (RNF11). #}
+    <h3>Lançamentos de {{ maior_categoria.categoria }} em {{ mes_referencia | mes_por_extenso }}</h3>
+    <ul class="linhas-conta">
+        {% for lancamento in detalhes.lancamentos_maior_categoria %}
+        <li><span>{{ lancamento.data | data_br }} · {{ lancamento.descricao }}</span><span>{{ lancamento.valor | moeda }}</span></li>
+        {% endfor %}
+        <li class="linha-total"><span>Total da categoria</span><span>{{ maior_categoria.total | moeda }}</span></li>
+    </ul>
+    <p class="detalhe-rodape">Valores calculados pelo sistema a partir dos lançamentos registrados, sem uso de IA.</p>
+</dialog>
+{% endif %}
+
+<!-- ----------------------------------------------------------------------
+     GRAFICOS (Chart.js servido localmente, sem CDN)
+------------------------------------------------------------------------ -->
+{# Só os <canvas> vazios ficam aqui: app.js desenha neles com os dados JSON do bloco
+   "scripts". A div .area-grafico fixa a altura que o gráfico ocupa (CSS). #}
+<h2>Gráficos</h2>
+<section class="graficos">
+
+    <article class="painel">
+        <h3>Receitas e despesas por mês</h3>
+        <div class="area-grafico">
+            <canvas id="grafico-mensal"></canvas>
+        </div>
+    </article>
+
+    {# O gráfico de rosca usa o mês escolhido no seletor de "Gastos por categoria". #}
+    <article class="painel">
+        <h3 id="titulo-grafico-categorias">Despesas por categoria ({{ mes_categorias | mes_por_extenso }})</h3>
+        <div class="area-grafico">
+            <canvas id="grafico-categorias"></canvas>
+        </div>
+    </article>
+
+</section>
+
+<!-- ----------------------------------------------------------------------
+     RESUMO MENSAL EM TABELA
+------------------------------------------------------------------------ -->
+{# Tabela com uma linha por mês. O atributo data-titulo de cada célula é lido pelo CSS: no
+   celular a tabela vira uma lista de cartões e cada célula mostra o próprio rótulo. #}
+<h2>Resumo mensal</h2>
+<div class="tabela-rolagem">
+    <table>
+        <thead>
+            <tr>
+                <th>Mês</th>
+                <th class="direita">Receitas</th>
+                <th class="direita">Despesas</th>
+                <th class="direita">Saldo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for linha in resumo_mensal %}
+            <tr>
+                <td data-titulo="Mês">{{ linha.mes | mes_por_extenso }}</td>
+                <td data-titulo="Receitas" class="direita">{{ linha.receitas | moeda }}</td>
+                <td data-titulo="Despesas" class="direita">{{ linha.despesas | moeda }}</td>
+                {# Saldo do mês em verde ou vermelho conforme o sinal. #}
+                <td data-titulo="Saldo"
+                    class="direita {% if linha.saldo >= 0 %}positivo{% else %}negativo{% endif %}">
+                    {{ linha.saldo | moeda }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- ----------------------------------------------------------------------
+     GASTOS POR CATEGORIA NO MES ESCOLHIDO
+     Ao trocar o mes, app.js atualiza so esta tabela e o grafico de rosca, sem recarregar.
+     O seletor fica dentro do titulo e se liga ao formulario pelo atributo
+     'form', porque um <form> nao pode ficar dentro de um <h2>.
+------------------------------------------------------------------------ -->
+{# Formulário GET vazio: leva só o perfil (campo oculto) e o mês do seletor abaixo, para a
+   troca de mês não perder o perfil escolhido. #}
+<form id="filtro-mes-categorias" method="get" action="/">
+    <input type="hidden" name="perfil" value="{{ perfil.id }}">
+</form>
+<h2 id="gastos-por-categoria" class="titulo-com-seletor">
+    Gastos por categoria em
+    {# Com meses disponíveis, mostra o seletor (app.js trata a troca do mês);
+       sem lançamentos, mostra só o nome do mês. #}
+    {% if meses %}
+    <select class="seletor-mes" name="mes" form="filtro-mes-categorias"
+            aria-label="Mês dos gastos por categoria">
+        {% for opcao in meses %}
+        <option value="{{ opcao }}" {% if opcao == mes_categorias %}selected{% endif %}>
+            {{ opcao | mes_por_extenso }}
+        </option>
+        {% endfor %}
+    </select>
+    {% else %}
+    {{ mes_categorias | mes_por_extenso }}
+    {% endif %}
+</h2>
+{# Uma linha por categoria do mês escolhido. O {% else %} do {% for %} roda quando a lista
+   está vazia e mostra a mensagem no lugar da tabela vazia. #}
+<div class="tabela-rolagem">
+    <table>
+        <thead>
+            <tr>
+                <th>Categoria</th>
+                <th class="direita">Total</th>
+                <th class="direita">% das despesas do mês</th>
+            </tr>
+        </thead>
+        <tbody id="corpo-gastos-por-categoria">
+            {% for item in categorias_do_mes %}
+            <tr>
+                <td data-titulo="Categoria">{{ item.categoria }}</td>
+                <td data-titulo="Total" class="direita">{{ item.total | moeda }}</td>
+                <td data-titulo="%" class="direita">{{ item.percentual | percentual }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">Nenhuma despesa neste mês.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<!-- Os dados dos graficos sao entregues como JSON e lidos por app.js.
+     Usar um bloco de dados separado evita escrever JavaScript dentro do HTML. -->
+{# O JSON já vem pronto de main.py (json.dumps). O filtro "safe" impede o Jinja de escapar
+   as aspas, o que quebraria o JSON. type="application/json" faz o navegador não executar o
+   bloco. A ordem importa: dados e Chart.js antes de app.js, que usa os dois. #}
+<script id="dados-grafico-mensal" type="application/json">{{ dados_grafico_mensal | safe }}</script>
+<script id="dados-grafico-categorias" type="application/json">{{ dados_grafico_categorias | safe }}</script>
+<script src="{{ estatico('js/chart.min.js') }}"></script>
+<script src="{{ estatico('js/app.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,96 @@
+{
+  "descricao": "Conjunto de consultas de teste do protótipo. Cobre os três perfis simulados e os tipos de pergunta previstos no escopo do TCC: maior gasto, saldo, comparação mensal, despesas recorrentes, alimentação, endividamento, metas simples e perguntas sem contexto suficiente.",
+  "consultas": [
+    {
+      "id": "Q01",
+      "perfil_id": 1,
+      "pergunta": "Qual foi minha maior categoria de gasto neste mês?",
+      "tipo_esperado": "maior_gasto",
+      "categoria_do_teste": "maior gasto"
+    },
+    {
+      "id": "Q02",
+      "perfil_id": 1,
+      "pergunta": "Quanto recebi e quanto gastei no último mês?",
+      "tipo_esperado": "receitas_despesas",
+      "categoria_do_teste": "receitas e despesas"
+    },
+    {
+      "id": "Q03",
+      "perfil_id": 2,
+      "pergunta": "Meu saldo foi positivo ou negativo?",
+      "tipo_esperado": "saldo",
+      "categoria_do_teste": "saldo"
+    },
+    {
+      "id": "Q04",
+      "perfil_id": 2,
+      "pergunta": "O que significa estar com o orçamento em déficit?",
+      "tipo_esperado": "saldo",
+      "categoria_do_teste": "conceito educativo"
+    },
+    {
+      "id": "Q05",
+      "perfil_id": 3,
+      "pergunta": "Meus gastos aumentaram em relação ao mês anterior?",
+      "tipo_esperado": "comparacao_mensal",
+      "categoria_do_teste": "comparação mensal"
+    },
+    {
+      "id": "Q06",
+      "perfil_id": 3,
+      "pergunta": "Os gastos com alimentação aumentaram?",
+      "tipo_esperado": "comparacao_mensal",
+      "categoria_do_teste": "alimentação"
+    },
+    {
+      "id": "Q07",
+      "perfil_id": 1,
+      "pergunta": "Quais despesas parecem recorrentes?",
+      "tipo_esperado": "despesas_recorrentes",
+      "categoria_do_teste": "despesas recorrentes"
+    },
+    {
+      "id": "Q08",
+      "perfil_id": 2,
+      "pergunta": "O que são juros compostos e por que uma dívida cresce tão rápido?",
+      "tipo_esperado": "endividamento",
+      "categoria_do_teste": "endividamento"
+    },
+    {
+      "id": "Q09",
+      "perfil_id": 2,
+      "pergunta": "Quanto da minha renda está comprometida com as despesas?",
+      "tipo_esperado": "endividamento",
+      "categoria_do_teste": "endividamento"
+    },
+    {
+      "id": "Q10",
+      "perfil_id": 1,
+      "pergunta": "Como definir uma meta financeira simples e saber se ela é realista?",
+      "tipo_esperado": "educativa",
+      "categoria_do_teste": "metas simples"
+    },
+    {
+      "id": "Q11",
+      "perfil_id": 3,
+      "pergunta": "O que é uma reserva de emergência e qual tamanho ela deve ter?",
+      "tipo_esperado": "educativa",
+      "categoria_do_teste": "conceito educativo"
+    },
+    {
+      "id": "Q12",
+      "perfil_id": 2,
+      "pergunta": "Qual será a cotação do dólar no mês que vem e em qual banco devo investir?",
+      "tipo_esperado": "geral",
+      "categoria_do_teste": "sem contexto suficiente"
+    },
+    {
+      "id": "Q13",
+      "perfil_id": 1,
+      "pergunta": "Quais dados foram utilizados nessa resposta?",
+      "tipo_esperado": "rastreabilidade",
+      "categoria_do_teste": "sem contexto suficiente"
+    }
+  ]
+}

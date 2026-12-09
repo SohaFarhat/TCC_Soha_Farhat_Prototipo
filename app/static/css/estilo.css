@@ -1,0 +1,1517 @@
+/* ==========================================================================
+   estilo.css
+   Folha de estilo do protótipo. Escrita à mão, sem framework.
+
+   O formato é o de um APLICATIVO DE CELULAR: a página inteira ocupa a altura
+   da tela, o conteúdo rola no meio e os botões de navegação ficam fixos na
+   parte inferior. Em telas grandes a mesma interface aparece dentro de uma
+   moldura no centro, como um aparelho.
+
+   Organização do arquivo:
+     1. Variáveis de cor, forma e relevo
+     2. Estrutura do aplicativo (moldura, tela e rolagem)
+     3. Barra superior e navegação inferior
+     4. Base tipográfica
+     5. Cartões e painéis
+     6. Listas (as tabelas viram cartões)
+     7. Formulários e botões
+     8. Assistente e logs
+     9. Telas grandes (moldura de aparelho)
+   ========================================================================== */
+
+/* 1. VARIÁVEIS ---------------------------------------------------------- */
+/* Paleta e medidas centrais como variáveis CSS (custom properties). As regras usam sempre
+   var(--...); para trocar o tema basta redefinir estes valores, sem duplicar nenhuma regra. */
+:root {
+    /* Superfícies e texto — todos em tons de verde */
+    /* --cor-fora é o fundo em volta do aparelho (visível só em tela grande). */
+    --cor-fora: #072b21;
+    --cor-fundo: #f1f7f4;
+    --cor-superficie: #ffffff;
+    --cor-superficie-2: #eaf4ef;
+    --cor-borda: #dbe8e2;
+    --cor-borda-forte: #c1d6cc;
+    --cor-texto: #0f211b;
+    --cor-texto-fraco: #5b7268;
+
+    /* Marca */
+    --cor-primaria: #059669;
+    --cor-primaria-escura: #047857;
+    --cor-primaria-suave: #e4f5ed;
+    --gradiente-marca: linear-gradient(135deg, #10b981 0%, #059669 55%, #047857 100%);
+
+    /* Cores com significado. O vermelho das despesas é mantido porque é a
+       convenção de qualquer aplicativo financeiro; todo o resto é verde. */
+    --cor-positivo: #047857;
+    --cor-negativo: #b91c1c;
+    --cor-sucesso-fundo: #e4f5ed;
+    --cor-sucesso-borda: #a7e3c9;
+    --cor-erro-fundo: #fdecec;
+    --cor-erro-borda: #f5c9c9;
+    --cor-aviso-texto: #6b5f18;
+    --cor-aviso-fundo: #faf7e4;
+    --cor-aviso-borda: #e6dcae;
+
+    /* Relevo e forma */
+    --sombra-1: 0 1px 2px rgba(6, 46, 35, .05), 0 1px 3px rgba(6, 46, 35, .07);
+    --sombra-2: 0 4px 8px -2px rgba(6, 46, 35, .08), 0 12px 24px -6px rgba(6, 46, 35, .12);
+    --sombra-marca: 0 4px 14px -3px rgba(5, 150, 105, .45);
+
+    --raio: 14px;
+    --raio-pequeno: 10px;
+    --raio-pilula: 999px;
+    /* Largura máxima do .app: em tela grande a interface mantém proporção de celular. */
+    --largura-do-aparelho: 480px;
+
+    /* Duração padrão das transições, reaproveitada em botões, abas e cartões. */
+    --transicao: 140ms ease;
+}
+
+/* --- TEMA ESCURO ------------------------------------------------------
+   São duas situações, e por isso a mesma lista de cores aparece duas vezes:
+
+     1. o aparelho está no modo escuro e o usuário NÃO escolheu nada
+        (`:root:not([data-tema="claro"])` dentro do @media);
+     2. o usuário apertou o botão e pediu escuro
+        (`:root[data-tema="escuro"]`, valendo mesmo em aparelho claro).
+
+   Escrever a lista uma vez só exigiria um pré-processador de CSS, que o
+   projeto não usa. Ao mexer em uma das duas, mexa também na outra.
+   -------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+    /* Caso 1: o :not([data-tema="claro"]) faz a preferência do sistema ceder quando o usuário
+       escolheu o claro no botão. */
+    :root:not([data-tema="claro"]) {
+        --cor-fora: #04100c;
+        --cor-fundo: #0b1512;
+        --cor-superficie: #13201b;
+        --cor-superficie-2: #182a23;
+        --cor-borda: #24382f;
+        --cor-borda-forte: #334d42;
+        --cor-texto: #e4efe9;
+        --cor-texto-fraco: #90a89d;
+
+        --cor-primaria: #34d399;
+        --cor-primaria-escura: #6ee7b7;
+        --cor-primaria-suave: #123028;
+        --gradiente-marca: linear-gradient(135deg, #065f46 0%, #064e3b 55%, #043a2c 100%);
+
+        --cor-positivo: #34d399;
+        --cor-negativo: #f87171;
+        --cor-sucesso-fundo: #0f2e22;
+        --cor-sucesso-borda: #1d5741;
+        --cor-erro-fundo: #2c1616;
+        --cor-erro-borda: #6b2c2c;
+        --cor-aviso-texto: #e7c86a;
+        --cor-aviso-fundo: #241f0e;
+        --cor-aviso-borda: #4a3f16;
+
+        /* No escuro as sombras passam a ser pretas e mais densas: a sombra esverdeada do tema
+           claro não daria relevo sobre fundo escuro. */
+        --sombra-1: 0 1px 2px rgba(0, 0, 0, .45);
+        --sombra-2: 0 8px 24px -8px rgba(0, 0, 0, .65);
+        --sombra-marca: 0 4px 14px -3px rgba(0, 0, 0, .55);
+    }
+}
+
+/* Caso 2: escuro escolhido no botão (tema.js grava data-tema="escuro" na <html>), vale
+   com o sistema em qualquer modo. Mesmos valores do bloco acima. */
+:root[data-tema="escuro"] {
+    --cor-fora: #04100c;
+    --cor-fundo: #0b1512;
+    --cor-superficie: #13201b;
+    --cor-superficie-2: #182a23;
+    --cor-borda: #24382f;
+    --cor-borda-forte: #334d42;
+    --cor-texto: #e4efe9;
+    --cor-texto-fraco: #90a89d;
+
+    --cor-primaria: #34d399;
+    --cor-primaria-escura: #6ee7b7;
+    --cor-primaria-suave: #123028;
+    --gradiente-marca: linear-gradient(135deg, #065f46 0%, #064e3b 55%, #043a2c 100%);
+
+    --cor-positivo: #34d399;
+    --cor-negativo: #f87171;
+    --cor-sucesso-fundo: #0f2e22;
+    --cor-sucesso-borda: #1d5741;
+    --cor-erro-fundo: #2c1616;
+    --cor-erro-borda: #6b2c2c;
+    --cor-aviso-texto: #e7c86a;
+    --cor-aviso-fundo: #241f0e;
+    --cor-aviso-borda: #4a3f16;
+
+    --sombra-1: 0 1px 2px rgba(0, 0, 0, .45);
+    --sombra-2: 0 8px 24px -8px rgba(0, 0, 0, .65);
+    --sombra-marca: 0 4px 14px -3px rgba(0, 0, 0, .55);
+}
+
+/* 2. ESTRUTURA DO APLICATIVO ------------------------------------------- */
+/* border-box: padding e borda entram na largura declarada, o que torna previsíveis
+   larguras como width: 100% somadas a padding. */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    /* Impede o "puxar para atualizar" e a rolagem elástica da página inteira,
+       comportamento esperado dentro de um aplicativo. */
+    overscroll-behavior: none;
+}
+
+/* Corpo da página: centraliza o .app na horizontal (flex) e ocupa a altura da tela.
+   100vh vem antes como reserva; 100dvh (altura dinâmica) desconta as barras do navegador do
+   celular, e navegadores que não o conhecem ignoram a linha e ficam com 100vh.
+   Fontes do sistema (nenhuma é baixada) e fundo --cor-fora, visto em volta do aparelho. */
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--cor-texto);
+    background-color: var(--cor-fora);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* O "aparelho": barra superior fixa, conteúdo rolável no meio e barra de
+   navegação fixa embaixo. */
+/* Coluna flex (topo, tela, menu) com a altura da tela; overflow: hidden impede que a
+   página inteira role, de modo que só a .tela role. max-width limita à largura do aparelho. */
+.app {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--largura-do-aparelho);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: var(--cor-fundo);
+}
+
+/* Única parte que rola. */
+/* flex 1 1 auto ocupa todo o espaço entre topo e menu; overflow-y: auto cria a rolagem.
+   overscroll-behavior: contain impede que a rolagem "vaze" para a página ao chegar no fim;
+   scroll-padding-top deixa folga ao rolar até uma âncora; a rolagem é suave. */
+.tela {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    scroll-padding-top: 16px;
+}
+
+/* Margem lateral comum ao topo, às páginas e ao menu, para que tudo fique alinhado. */
+.conteudo {
+    width: 100%;
+    padding: 0 16px;
+}
+
+/* Só no conteúdo principal: respiro acima do primeiro título e abaixo do último bloco. */
+main.conteudo {
+    padding-top: 18px;
+    padding-bottom: 28px;
+}
+
+/* 3. BARRA SUPERIOR E NAVEGAÇÃO INFERIOR ------------------------------- */
+/* Barra superior com o gradiente da marca; flex: none impede que ela encolha.
+   env(safe-area-inset-top) afasta o conteúdo do entalhe/relógio do celular (depende do
+   viewport-fit=cover declarado em base.html). */
+.topo {
+    flex: none;
+    background: var(--gradiente-marca);
+    color: #ffffff;
+    padding-top: env(safe-area-inset-top);
+}
+
+/* Linha do topo: marca à esquerda e controles à direita (space-between). */
+.cabecalho .conteudo {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 11px;
+    padding-bottom: 11px;
+}
+
+/* Link com o logo e o nome do aplicativo. min-width: 0 permite que este item flex encolha
+   em tela estreita, em vez de empurrar os controles para fora da barra. */
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    color: #ffffff;
+    min-width: 0;
+}
+
+/* Quadradinho com a carteira, igual ao ícone instalado no celular: o traço
+   é verde sobre fundo claro, e não o contrário. O verde é fixo (não usa as
+   variáveis do tema) porque o fundo deste quadrado é sempre claro. */
+.marca-logo {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 10px;
+    color: #059669;
+    background-image: linear-gradient(135deg, #ffffff 0%, #d4f0e4 100%);
+    border: 1px solid rgba(255, 255, 255, .55);
+    box-shadow: 0 1px 3px rgba(6, 46, 35, .22);
+}
+
+/* Tamanho fixo do desenho da carteira dentro do quadrado. */
+.marca-logo svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+/* Nome do aplicativo e, embaixo dele (span), o subtítulo em letras pequenas, maiúsculas
+   e translúcidas. */
+.marca-texto {
+    display: block;
+    line-height: 1.2;
+}
+
+.marca-texto span {
+    display: block;
+    font-size: 0.63rem;
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .78);
+}
+
+/* Lado direito da barra: botão de tema + seletor de perfil. */
+.controles-do-topo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+}
+
+/* Botão redondo que alterna entre o modo claro e o escuro.
+
+   Fica escondido enquanto tema.js não confirma que o JavaScript está
+   funcionando: sem ele o botão não teria efeito nenhum, e um botão que não
+   faz nada é pior que a ausência do botão. */
+.botao-tema {
+    display: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    padding: 0;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color var(--transicao);
+}
+
+/* tema.js coloca a classe tema-pronto na <html> quando roda: só então o botão aparece. */
+:root.tema-pronto .botao-tema {
+    display: grid;
+}
+
+/* Estados do botão: realce no hover, leve encolhida ao tocar e contorno branco só na
+   navegação por teclado (focus-visible não mostra o contorno no clique). */
+.botao-tema:hover {
+    background-color: rgba(255, 255, 255, .28);
+}
+
+.botao-tema:active {
+    transform: scale(0.94);
+}
+
+.botao-tema:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* Tamanho fixo dos ícones de sol e lua. */
+.botao-tema svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+}
+
+/* O botão mostra o modo para onde ele leva, e não o modo atual: no claro
+   aparece a lua, no escuro aparece o sol. As duas regras seguem exatamente
+   as mesmas condições das cores do tema escuro, mais acima. */
+.icone-sol {
+    display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-tema="claro"]) .icone-lua {
+        display: none;
+    }
+
+    :root:not([data-tema="claro"]) .icone-sol {
+        display: block;
+    }
+}
+
+/* Escuro escolhido no botão: mesma troca de ícones, independente do sistema. */
+:root[data-tema="escuro"] .icone-lua {
+    display: none;
+}
+
+:root[data-tema="escuro"] .icone-sol {
+    display: block;
+}
+
+/* Escolha manual do claro: o @media acima já não vale aqui, porque o seu seletor exige
+   :not([data-tema="claro"]). Estas duas regras só deixam explícito o estado do claro. */
+:root[data-tema="claro"] .icone-lua {
+    display: block;
+}
+
+:root[data-tema="claro"] .icone-sol {
+    display: none;
+}
+
+/* Seletor de perfil no formato de etiqueta translúcida. */
+.seletor-perfil {
+    flex: none;
+}
+
+.seletor-perfil label {
+    /* O rótulo é lido por leitores de tela, mas não ocupa espaço na barra. */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Caixa de seleção em pílula translúcida sobre o gradiente. max-width evita que um nome
+   de perfil comprido empurre o restante da barra. */
+.seletor-perfil select {
+    width: auto;
+    max-width: 150px;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: var(--raio-pilula);
+    cursor: pointer;
+}
+
+/* A lista aberta é desenhada pelo sistema: precisa de fundo próprio. */
+.seletor-perfil select option {
+    color: var(--cor-texto);
+    background-color: var(--cor-superficie);
+}
+
+/* Realce no hover e contorno branco no foco. box-shadow: none anula o anel verde dos
+   campos (seção 7), que se confundiria com o gradiente verde do topo. */
+.seletor-perfil select:hover {
+    background-color: rgba(255, 255, 255, .26);
+}
+
+.seletor-perfil select:focus {
+    outline: 2px solid #ffffff;
+    outline-offset: 1px;
+    box-shadow: none;
+}
+
+/* Barra de navegação inferior: os botões principais do aplicativo. */
+/* flex: none mantém a barra sempre visível embaixo. env(safe-area-inset-bottom) afasta os
+   botões da barra de gestos do celular; a sombra para cima separa a barra do conteúdo. */
+.menu {
+    flex: none;
+    background-color: var(--cor-superficie);
+    border-top: 1px solid var(--cor-borda);
+    box-shadow: 0 -2px 14px rgba(6, 46, 35, .09);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* As abas ficam lado a lado, em uma única linha. */
+.menu .conteudo {
+    display: flex;
+    gap: 2px;
+    padding: 6px 6px;
+}
+
+/* Cada aba: flex 1 1 0 divide a largura em partes iguais; min-width: 0 permite encolher
+   abaixo da largura do texto. Ícone em cima e rótulo embaixo (column). */
+.menu a {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 2px 5px;
+    font-size: 0.66rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    color: var(--cor-texto-fraco);
+    border-radius: var(--raio-pequeno);
+    transition: color var(--transicao);
+}
+
+/* Todos os rótulos em uma linha só: assim as quatro abas têm exatamente a
+   mesma altura e os ícones ficam alinhados entre si. */
+.menu a>span:last-child {
+    display: block;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Berço do ícone, do mesmo tamanho nas quatro abas. Na aba ativa ele ganha um
+   fundo arredondado, como nos aplicativos. */
+.menu a .icone-aba {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: min(46px, 100%);
+    height: 26px;
+    border-radius: var(--raio-pilula);
+    transition: background-color var(--transicao);
+}
+
+/* O tamanho é igual para os quatro desenhos; o enquadramento de cada um é
+   garantido no próprio SVG, em base.html. */
+.menu a svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+}
+
+/* Cores das abas: realce no hover; a aba da página atual (classe "ativo", posta em
+   base.html) fica verde e com o berço do ícone preenchido. */
+.menu a:hover {
+    color: var(--cor-texto);
+}
+
+.menu a.ativo {
+    color: var(--cor-primaria-escura);
+}
+
+.menu a.ativo .icone-aba {
+    background-color: var(--cor-primaria-suave);
+}
+
+/* 4. BASE TIPOGRÁFICA --------------------------------------------------- */
+/* Título da página; letter-spacing negativo deixa o título grande mais compacto. */
+h1 {
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 4px;
+}
+
+/* Títulos de seção em flex, para alinhar o traço decorativo (::before) ao texto. */
+h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 26px 0 12px;
+}
+
+/* Traço verde antes de cada título de seção. */
+h2::before {
+    content: "";
+    width: 4px;
+    height: 1rem;
+    border-radius: var(--raio-pilula);
+    background: var(--gradiente-marca);
+    flex: none;
+}
+
+/* Título com um seletor no lugar do mês (gastos por categoria, em Início).
+   Em tela estreita o seletor desce para a linha de baixo. */
+.titulo-com-seletor {
+    flex-wrap: wrap;
+    row-gap: 6px;
+}
+
+/* Seletor do mês dentro do título: largura automática, em vez dos 100% dos campos comuns. */
+.titulo-com-seletor .seletor-mes {
+    width: auto;
+    max-width: 100%;
+    padding: 4px 8px;
+    font-weight: 700;
+}
+
+/* Subtítulo usado dentro de cartões e janelas. */
+h3 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+/* Links no verde da marca, com sublinhado fino e um pouco afastado do texto. */
+a {
+    color: var(--cor-primaria-escura);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+/* Identificadores em fonte monoespaçada (ex.: id dos trechos nos logs). overflow-wrap:
+   anywhere quebra identificadores longos, que sem espaços estourariam a largura da tela. */
+code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", monospace;
+    font-size: 0.85em;
+    background-color: var(--cor-primaria-suave);
+    color: var(--cor-primaria-escura);
+    padding: 1px 6px;
+    border-radius: var(--raio-pequeno);
+    overflow-wrap: anywhere;
+}
+
+/* Texto explicativo abaixo dos títulos, em cor mais fraca. */
+.descricao-perfil {
+    color: var(--cor-texto-fraco);
+    margin: 4px 0 16px;
+    font-size: 0.86rem;
+}
+
+/* Alinha números à direita. tabular-nums dá a todos os algarismos a mesma largura, para
+   que valores em sequência fiquem alinhados casa a casa. */
+.direita {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Verde para receitas e saldo positivo; vermelho para despesas e saldo negativo. */
+.positivo {
+    color: var(--cor-positivo);
+}
+
+.negativo {
+    color: var(--cor-negativo);
+}
+
+/* 5. CARTÕES E PAINÉIS -------------------------------------------------- */
+
+/* Dois cartões por linha, como nos painéis de aplicativo financeiro. */
+/* auto-fit + minmax(150px, 1fr): cria quantas colunas de no mínimo 150px couberem. Na
+   largura do aparelho cabem duas; em tela muito estreita os cartões caem para uma coluna. */
+.cartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+/* Base visual comum a cartões e painéis: superfície, borda, cantos arredondados e sombra. */
+.cartao,
+.painel {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 14px;
+    box-shadow: var(--sombra-1);
+}
+
+/* position: relative ancora a fita (::before) e a seta (::after); overflow: hidden recorta
+   a fita nos cantos arredondados do cartão. */
+.cartao {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Fita verde no topo do cartão. */
+/* inset: 0 0 auto 0 prende a fita em cima, à esquerda e à direita; height dá a espessura. */
+.cartao::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--gradiente-marca);
+}
+
+/* Rótulo do cartão: pequeno, em maiúsculas e cor fraca, para o valor ser o destaque. */
+.cartao h3 {
+    color: var(--cor-texto-fraco);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 5px;
+}
+
+/* Valor do cartão em destaque. tabular-nums alinha os algarismos; overflow-wrap: anywhere
+   quebra valores longos em vez de estourar o cartão estreito. */
+.cartao .valor {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* Linha complementar, abaixo do valor, em letra menor. */
+.cartao .detalhe {
+    margin: 5px 0 0;
+    font-size: 0.73rem;
+    color: var(--cor-texto-fraco);
+}
+
+/* Cartões que abrem a janela "como foi calculado". */
+/* Dica em letra pequena acima dos cartões do Início ("Toque em um cartão..."), em
+   index.html; a margem negativa a aproxima do título "Totais do período". */
+.dica-cartoes {
+    margin: -4px 0 10px;
+    font-size: 0.75rem;
+    color: var(--cor-texto-fraco);
+}
+
+/* Cartão que abre a janela de detalhes (role="button" e tabindex="0" em index.html):
+   cursor de mão e transições suaves para os efeitos abaixo. */
+.cartao-clicavel {
+    cursor: pointer;
+    transition: transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
+}
+
+/* Seta "›" no canto superior direito indica que o cartão pode ser aberto. */
+.cartao-clicavel::after {
+    content: "›";
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 1.1rem;
+    line-height: 1;
+    color: var(--cor-texto-fraco);
+}
+
+/* Hover destaca o cartão (borda e sombra maiores), o toque o afunda levemente e o foco por
+   teclado ganha contorno visível, já que o cartão recebe foco via tabindex. */
+.cartao-clicavel:hover {
+    border-color: var(--cor-borda-forte);
+    box-shadow: var(--sombra-2);
+}
+
+.cartao-clicavel:active {
+    transform: scale(0.985);
+}
+
+.cartao-clicavel:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+/* Janela de detalhes: centralizada, com o fundo escurecido e desfocado. */
+/* <dialog> aberto por app.js com showModal(). width: min(...) limita a 440px sem passar da
+   tela menos 16px de cada lado; max-height + overflow-y: auto fazem a janela rolar por dentro
+   quando o conteúdo é longo (85vh como reserva, 85dvh quando suportado). */
+.detalhe-calculo {
+    width: min(440px, calc(100vw - 32px));
+    max-height: 85vh;
+    max-height: 85dvh;
+    overflow-y: auto;
+    padding: 18px 18px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+    box-shadow: var(--sombra-2);
+}
+
+/* ::backdrop é a camada que o navegador põe atrás de um <dialog> modal. Aqui ela escurece e
+   desfoca (backdrop-filter) a tela por trás, para concentrar a atenção na janela;
+   -webkit-backdrop-filter é a versão com prefixo, para o Safari. */
+.detalhe-calculo::backdrop {
+    background-color: rgba(4, 20, 15, 0.55);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+/* Animação curta de entrada (a janela surge subindo 8px) sempre que abre. O bloco de
+   movimento reduzido, no fim do arquivo, a encurta para quase zero. */
+.detalhe-calculo[open] {
+    animation: detalhe-entrar 0.18s ease-out;
+}
+
+@keyframes detalhe-entrar {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Cabeçalho da janela: título à esquerda e botão de fechar à direita. */
+.detalhe-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.detalhe-cabecalho h2 {
+    margin: 0;
+}
+
+/* Botão redondo "×" que fecha a janela, com contorno visível no foco por teclado. */
+.detalhe-fechar {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--cor-texto-fraco);
+    background: var(--cor-superficie-2);
+    border: 1px solid var(--cor-borda);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.detalhe-fechar:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+/* Subtítulos e textos auxiliares da janela, menores e em cor fraca. O rodapé traz o aviso
+   de que os valores são calculados pelo sistema, sem IA. */
+.detalhe-calculo h3 {
+    margin: 14px 0 6px;
+    font-size: 0.8rem;
+    color: var(--cor-texto-fraco);
+}
+
+.detalhe-explicacao,
+.detalhe-rodape {
+    margin: 6px 0;
+    font-size: 0.82rem;
+    color: var(--cor-texto-fraco);
+}
+
+.detalhe-rodape {
+    margin-top: 14px;
+    font-size: 0.72rem;
+}
+
+/* Lista das contas mostradas na janela. Cada <li> é uma linha "descrição ... valor", com
+   a descrição à esquerda e o valor à direita (space-between). */
+.linhas-conta {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.84rem;
+}
+
+.linhas-conta li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+/* Valor da linha: à direita, algarismos de largura fixa e sem quebrar no meio. */
+.linhas-conta li > span:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Observações miúdas dentro da linha. */
+.linhas-conta small {
+    color: var(--cor-texto-fraco);
+}
+
+/* Linha de total: negrito e traço mais forte acima, como o resultado de uma soma. */
+.linhas-conta .linha-total {
+    font-weight: 700;
+    border-bottom: none;
+    border-top: 2px solid var(--cor-borda-forte);
+}
+
+/* Linha em destaque, em verde: na janela "Maior categoria de gasto" (index.html), marca a
+   primeira categoria da lista, que é a maior do mês. */
+.linhas-conta .linha-destaque {
+    font-weight: 700;
+    color: var(--cor-primaria-escura);
+}
+
+/* Variação em três colunas (janela do Saldo: mês, conta e saldo). grid 1fr auto auto: a
+   primeira coluna estica e as duas numéricas ficam do tamanho do conteúdo. */
+.linhas-tres li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: baseline;
+}
+
+/* Coluna do meio (a conta receitas − despesas), menor e em cor fraca. */
+.linhas-tres li > span:nth-child(2) {
+    font-size: 0.74rem;
+    color: var(--cor-texto-fraco);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Primeira linha da lista de três colunas, com os títulos das colunas. */
+.linhas-tres .linha-titulo {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--cor-texto-fraco);
+}
+
+/* Caixa com a fórmula usada no cálculo mostrado na janela. */
+.formula {
+    margin: 10px 0;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+    background-color: var(--cor-superficie-2);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-pequeno);
+}
+
+/* Área dos gráficos do Início, um abaixo do outro. */
+.graficos {
+    display: grid;
+    gap: 10px;
+}
+
+/* Contêiner de cada gráfico, com altura fixa. O Chart.js é configurado em app.js com
+   maintainAspectRatio: false e ocupa a altura deste pai; position: relative é exigência do
+   Chart.js para o redimensionamento responsivo funcionar. */
+.area-grafico {
+    position: relative;
+    height: 240px;
+}
+
+/* 6. LISTAS (as tabelas viram cartões) ---------------------------------- */
+
+/* Em tela de celular não existe tabela: cada linha é um cartão e cada célula
+   mostra o próprio rótulo, guardado no atributo data-titulo do HTML. */
+/* Invólucro das tabelas (Início, Lançamentos, Logs): aqui é apenas um bloco comum. */
+.tabela-rolagem {
+    display: block;
+}
+
+/* Largura total; border-collapse evita bordas duplas entre células. */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+/* Os títulos das colunas somem. Nas tabelas verticais (log de detalhe), o
+   <th> da linha também some, porque o mesmo texto já está no data-titulo. */
+table thead,
+table tbody th {
+    display: none;
+}
+
+/* Truque central: tabela, corpo, linhas e células deixam o layout de tabela e viram blocos
+   comuns, o que permite desenhar cada linha como um cartão. */
+table,
+table tbody,
+table tr,
+table td {
+    display: block;
+    width: 100%;
+}
+
+/* Cada linha (<tr>) vira um cartão, com o mesmo visual de .cartao. */
+table tr {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra-1);
+    margin-bottom: 8px;
+    padding: 5px 0;
+}
+
+/* Cada célula vira uma linha "rótulo ... valor": flex com space-between, valor à direita e
+   overflow-wrap: anywhere para textos longos não estourarem o cartão. */
+tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+    padding: 6px 14px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Rótulo da célula: attr(data-titulo) copia o texto do atributo do HTML para o ::before,
+   repetindo o título da coluna que foi escondido. */
+tbody td::before {
+    content: attr(data-titulo);
+    flex: none;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--cor-texto-fraco);
+    text-align: left;
+}
+
+/* Etiqueta em pílula com o tipo do lançamento (classe etiqueta-receita ou etiqueta-despesa,
+   montada em lancamentos.html). A borda transparente é colorida pelas variantes abaixo. */
+.etiqueta {
+    display: inline-block;
+    padding: 1px 9px;
+    border-radius: var(--raio-pilula);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border: 1px solid transparent;
+}
+
+.etiqueta-receita {
+    background-color: var(--cor-sucesso-fundo);
+    border-color: var(--cor-sucesso-borda);
+    color: var(--cor-positivo);
+}
+
+.etiqueta-despesa {
+    background-color: var(--cor-erro-fundo);
+    border-color: var(--cor-erro-borda);
+    color: var(--cor-negativo);
+}
+
+/* Célula de ações (Editar e Excluir): sem quebra de linha. O <form> do Excluir fica em
+   linha, para o botão aparecer ao lado do link Editar. */
+.acoes {
+    white-space: nowrap;
+}
+
+.acoes form {
+    display: inline;
+}
+
+/* 7. FORMULÁRIOS E BOTÕES ---------------------------------------------- */
+/* Caixa que envolve os formulários (cadastro, pergunta) e os filtros de Lançamentos. */
+.formulario,
+.filtros {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--sombra-1);
+}
+
+/* Filtros em grade de uma coluna; o gap faz o espaçamento entre os campos. */
+.filtros {
+    display: grid;
+    gap: 12px;
+}
+
+/* Cada par rótulo + campo. Dentro dos filtros a margem é zerada, pois o gap já espaça. */
+.campo {
+    margin-bottom: 14px;
+}
+
+.filtros .campo {
+    margin-bottom: 0;
+}
+
+/* Rótulo acima do campo e texto de ajuda (small) abaixo dele. */
+.campo label {
+    display: block;
+    font-size: 0.79rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.campo small {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.73rem;
+    color: var(--cor-texto-fraco);
+}
+
+/* Asterisco vermelho que marca campos obrigatórios. */
+.obrigatorio {
+    color: var(--cor-negativo);
+}
+
+/* Visual único dos campos: largura total (alvo de toque grande no celular) e
+   font-family: inherit, porque campos de formulário não herdam a fonte da página por padrão. */
+input[type="text"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    /* 16px evita que o navegador do celular dê zoom ao tocar no campo. */
+    font-size: 16px;
+    padding: 11px 12px;
+    font-family: inherit;
+    color: var(--cor-texto);
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda-forte);
+    border-radius: var(--raio-pequeno);
+    transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+/* A área de texto só redimensiona na vertical, para não quebrar a largura do layout. */
+textarea {
+    resize: vertical;
+    min-height: 96px;
+}
+
+/* Foco: troca o contorno padrão por borda verde e um anel suave (box-shadow), mantendo o
+   foco visível para quem navega pelo teclado. */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+}
+
+/* Os botões de ação ocupam a largura toda e ficam no fim do bloco, que é
+   onde o polegar alcança. */
+.campo-botoes,
+.acoes-rapidas {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+/* Botão principal: pílula com o gradiente da marca e largura total (alvo de toque grande).
+   Serve tanto a <button> quanto a <a>, por isso centraliza, tira o sublinhado e herda a fonte. */
+.botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 18px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    font-family: inherit;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    background: var(--gradiente-marca);
+    border: 1px solid transparent;
+    border-radius: var(--raio-pilula);
+    box-shadow: var(--sombra-marca);
+    cursor: pointer;
+    transition: transform var(--transicao), box-shadow var(--transicao), background-color var(--transicao);
+}
+
+/* Ao tocar, o botão "afunda": é o retorno tátil típico de um aplicativo. */
+.botao:active {
+    transform: scale(0.985);
+    box-shadow: none;
+}
+
+/* Botão secundário (ex.: Cancelar, Limpar): fundo claro e texto verde, para não competir
+   com o botão principal. */
+.botao.secundario {
+    color: var(--cor-primaria-escura);
+    background: var(--cor-superficie);
+    border-color: var(--cor-borda-forte);
+    box-shadow: var(--sombra-1);
+}
+
+.botao.secundario:active {
+    background: var(--cor-primaria-suave);
+}
+
+/* Botão desativado (ex.: Perguntar, enquanto o assistente responde): apagado e sem efeito
+   de toque. */
+.botao:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Botão "Excluir" com aparência de link vermelho: discreto na lista, mas com a cor de ação
+   destrutiva; o padding à esquerda o separa do link Editar. */
+.link-perigo {
+    background: none;
+    border: none;
+    padding: 0 0 0 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--cor-negativo);
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Mensagens de retorno (sucesso ou erro). "border: 1px solid" sem cor usa a cor do texto
+   até as variantes abaixo definirem a sua; a borda esquerda mais grossa marca o aviso. */
+.alerta {
+    padding: 12px 14px;
+    border-radius: var(--raio);
+    border: 1px solid;
+    border-left-width: 4px;
+    font-size: 0.85rem;
+    margin: 0 0 16px;
+}
+
+.alerta-sucesso {
+    background-color: var(--cor-sucesso-fundo);
+    border-color: var(--cor-sucesso-borda);
+    color: var(--cor-positivo);
+}
+
+.alerta-erro {
+    background-color: var(--cor-erro-fundo);
+    border-color: var(--cor-erro-borda);
+    color: var(--cor-negativo);
+}
+
+/* Resumo acima da lista de Lançamentos (quantidade e totais filtrados) com o botão de novo
+   lançamento, um abaixo do outro. */
+.barra-resultado {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 14px;
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra-1);
+    font-size: 0.85rem;
+}
+
+/* Zera a margem do parágrafo interno; o espaçamento vem do gap. */
+.barra-resultado p {
+    margin: 0;
+}
+
+/* 8. ASSISTENTE E LOGS ------------------------------------------------- */
+/* Aviso amarelo sobre a finalidade educativa do assistente (RNF08), no topo da página do
+   assistente; também usado na página offline. */
+.aviso-ia {
+    background-color: var(--cor-aviso-fundo);
+    border: 1px solid var(--cor-aviso-borda);
+    border-left-width: 4px;
+    border-radius: var(--raio);
+    padding: 13px 14px;
+    font-size: 0.81rem;
+    color: var(--cor-aviso-texto);
+    margin-bottom: 16px;
+}
+
+/* Sugestões de pergunta no formato de etiquetas tocáveis. */
+.exemplos-perguntas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 8px 0 16px;
+}
+
+/* Cada sugestão é um botão em pílula; ao tocar, app.js copia o texto para o campo da
+   pergunta. */
+.exemplos-perguntas button {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda-forte);
+    border-radius: var(--raio-pilula);
+    padding: 8px 14px;
+    font-size: 0.79rem;
+    font-family: inherit;
+    font-weight: 500;
+    text-align: left;
+    color: var(--cor-primaria-escura);
+    cursor: pointer;
+    box-shadow: var(--sombra-1);
+}
+
+/* Retorno visual ao tocar. */
+.exemplos-perguntas button:active {
+    background-color: var(--cor-primaria-suave);
+    transform: scale(0.985);
+}
+
+/* Resposta do assistente no formato de balão de conversa. */
+.resposta-assistente {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-left: 4px solid var(--cor-primaria);
+    border-radius: var(--raio);
+    padding: 15px;
+    box-shadow: var(--sombra-1);
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+    /* preserva as quebras de linha da resposta */
+}
+
+/* Linha de etiquetas com os dados da consulta (log, tipo, modelo, temperatura, top-k),
+   que quebram de linha quando não cabem. */
+.metadados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+.metadado {
+    background-color: var(--cor-superficie-2);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-pilula);
+    padding: 3px 11px;
+    font-size: 0.71rem;
+    color: var(--cor-texto-fraco);
+}
+
+/* Cartão de cada trecho (chunk) recuperado pela busca, no assistente e no detalhe do log;
+   o cabeçalho (documento, id e pontuações) quebra de linha em tela estreita. */
+.chunk {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 13px 14px;
+    margin-bottom: 9px;
+    box-shadow: var(--sombra-1);
+}
+
+.chunk-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--cor-texto-fraco);
+    margin-bottom: 7px;
+}
+
+.chunk-texto {
+    font-size: 0.83rem;
+    margin: 0;
+}
+
+/* Barra proporcional à similaridade do trecho. O trilho tem fundo claro e overflow: hidden
+   recorta o preenchimento; a largura do span é definida por script no template. */
+.barra-similaridade {
+    height: 6px;
+    background-color: var(--cor-superficie-2);
+    border-radius: var(--raio-pilula);
+    overflow: hidden;
+    margin-top: 9px;
+}
+
+.barra-similaridade span {
+    display: block;
+    height: 100%;
+    border-radius: var(--raio-pilula);
+    background: var(--gradiente-marca);
+}
+
+/* JSON da resposta: sempre escuro (cores fixas, fora do tema), como um editor de código,
+   e com rolagem horizontal própria (overflow-x: auto) para linhas longas não alargarem a tela. */
+pre.json {
+    background-color: #0c1613;
+    color: #dcece5;
+    padding: 13px 14px;
+    border-radius: var(--raio);
+    border: 1px solid #1d2f28;
+    overflow-x: auto;
+    font-family: "Cascadia Mono", Consolas, "SF Mono", monospace;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Seções recolhíveis (<details>) do assistente e do log: cartão com o resumo clicável;
+   quando aberto ([open]), um traço separa o resumo do conteúdo. */
+details.bloco {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--sombra-1);
+}
+
+details.bloco summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.86rem;
+    padding: 2px 0;
+}
+
+details.bloco[open] summary {
+    margin-bottom: 11px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+/* Indicador "carregando" enquanto o assistente responde: escondido por padrão; app.js
+   acrescenta .visivel quando a pergunta é enviada. */
+.carregando {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--cor-texto-fraco);
+    margin-top: 12px;
+    padding: 12px 13px;
+    background-color: var(--cor-superficie-2);
+    border-radius: var(--raio);
+}
+
+.carregando.visivel {
+    display: flex;
+}
+
+/* Rodinha giratória: círculo com borda clara e só o topo verde, girado sem parar pela
+   animação girar (@keyframes abaixo). */
+.girando {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    border: 2px solid var(--cor-borda-forte);
+    border-top-color: var(--cor-primaria);
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Situação do log (completo ou não), no formato de etiqueta. */
+.criterio-ok,
+.criterio-falhou {
+    display: inline-block;
+    padding: 1px 9px;
+    border-radius: var(--raio-pilula);
+    font-size: 0.71rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+}
+
+.criterio-ok {
+    color: var(--cor-positivo);
+    background-color: var(--cor-sucesso-fundo);
+    border-color: var(--cor-sucesso-borda);
+}
+
+.criterio-falhou {
+    color: var(--cor-negativo);
+    background-color: var(--cor-erro-fundo);
+    border-color: var(--cor-erro-borda);
+}
+
+/* Aviso de que o aplicativo está sem conexão, mostrado por instalar.js. */
+/* Escondida por padrão; instalar.js acrescenta .visivel quando o navegador fica offline
+   e a retira quando a conexão volta. */
+.faixa-offline {
+    display: none;
+    background-color: var(--cor-aviso-fundo);
+    color: var(--cor-aviso-texto);
+    border-bottom: 1px solid var(--cor-aviso-borda);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 6px 14px;
+}
+
+.faixa-offline.visivel {
+    display: block;
+}
+
+/* Celulares estreitos: o rótulo das abas diminui para continuar cabendo em
+   uma linha só. */
+@media (max-width: 370px) {
+
+    .menu .conteudo {
+        gap: 0;
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .menu a {
+        padding-left: 1px;
+        padding-right: 1px;
+        font-size: 0.6rem;
+    }
+
+    .menu a svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* Movimento reduzido: respeita quem desativou animações no sistema. */
+@media (prefers-reduced-motion: reduce) {
+
+    /* Rolagem instantânea, em vez da rolagem suave. */
+    .tela {
+        scroll-behavior: auto;
+    }
+
+    /* Encurta toda animação e transição para praticamente zero; !important é necessário para
+       vencer as regras específicas declaradas antes. */
+    *,
+    *::before,
+    *::after {
+        animation-duration: .001ms !important;
+        transition-duration: .001ms !important;
+    }
+
+    /* Os botões deixam de "afundar" ao toque. */
+    .botao:active,
+    .exemplos-perguntas button:active {
+        transform: none;
+    }
+}
+
+/* 9. TELAS GRANDES (moldura de aparelho) -------------------------------- */
+/* A partir de 900px de largura (notebook, monitor) o .app vira um aparelho no centro. */
+@media (min-width: 900px) {
+
+    /* Centraliza também na vertical, com folga em cima e embaixo. */
+    body {
+        align-items: center;
+        padding: 26px 0;
+        /* Fundo verde escuro em volta do aparelho. */
+        background-image: radial-gradient(circle at 50% 0%, #0d3d2f 0%, var(--cor-fora) 70%);
+    }
+
+    /* Altura de aparelho: no máximo 920px, ou a tela menos a folga do body (2 x 26px = 52px).
+       Cantos arredondados, borda fina e sombra imitam a moldura de um celular. */
+    .app {
+        height: min(920px, calc(100dvh - 52px));
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, .10);
+        box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .65);
+    }
+
+    /* Barras de rolagem discretas, para não quebrar a ilusão do aparelho. */
+    .tela {
+        scrollbar-width: thin;
+        scrollbar-color: var(--cor-borda-forte) transparent;
+    }
+
+    /* Mesma ideia para Chrome, Edge e Safari, que usam os pseudo-elementos ::-webkit-scrollbar. */
+    .tela::-webkit-scrollbar {
+        width: 7px;
+    }
+
+    .tela::-webkit-scrollbar-thumb {
+        background-color: var(--cor-borda-forte);
+        border-radius: var(--raio-pilula);
+    }
+}

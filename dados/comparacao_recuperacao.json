@@ -1,0 +1,1446 @@
+{
+  "gerado_em": "2026-10-16 13:19:01",
+  "parametros": {
+    "chunk_tokens": 400,
+    "overlap_tokens": 80,
+    "top_k": 5,
+    "rrf_k": 60,
+    "total_chunks": 18
+  },
+  "estrategias": {
+    "lexical (BM25)": {
+      "precision_at_5": 0.5231,
+      "recall_at_5": 0.8205,
+      "precision_ajustada": 0.8205,
+      "consultas_sem_acerto": [],
+      "por_consulta": [
+        {
+          "id": "Q01",
+          "recuperados": [
+            "planejamento.md#0",
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#2",
+            "limites.md#2"
+          ],
+          "acertos": 2,
+          "esperados": 4,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.5,
+          "precision_ajustada": 0.5
+        },
+        {
+          "id": "Q02",
+          "recuperados": [
+            "orcamento.md#1",
+            "orcamento.md#2",
+            "endividamento.md#0",
+            "orcamento.md#0",
+            "planejamento.md#0"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q03",
+          "recuperados": [
+            "orcamento.md#1",
+            "orcamento.md#2",
+            "planejamento.md#1",
+            "endividamento.md#2",
+            "planejamento.md#2"
+          ],
+          "acertos": 2,
+          "esperados": 3,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.6666666666666666,
+          "precision_ajustada": 0.6666666666666666
+        },
+        {
+          "id": "Q04",
+          "recuperados": [
+            "orcamento.md#2",
+            "orcamento.md#1",
+            "endividamento.md#1",
+            "endividamento.md#2",
+            "endividamento.md#0"
+          ],
+          "acertos": 3,
+          "esperados": 4,
+          "precision_at_5": 0.6,
+          "recall_at_5": 0.75,
+          "precision_ajustada": 0.75
+        },
+        {
+          "id": "Q05",
+          "recuperados": [
+            "despesas_recorrentes.md#2",
+            "planejamento.md#2",
+            "despesas_recorrentes.md#1",
+            "orcamento.md#2",
+            "orcamento.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 4,
+          "precision_at_5": 0.6,
+          "recall_at_5": 0.75,
+          "precision_ajustada": 0.75
+        },
+        {
+          "id": "Q06",
+          "recuperados": [
+            "orcamento.md#0",
+            "despesas_recorrentes.md#2",
+            "endividamento.md#0",
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#0"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q07",
+          "recuperados": [
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#0",
+            "planejamento.md#0",
+            "despesas_recorrentes.md#2",
+            "orcamento.md#0"
+          ],
+          "acertos": 4,
+          "esperados": 4,
+          "precision_at_5": 0.8,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q08",
+          "recuperados": [
+            "endividamento.md#1",
+            "endividamento.md#0",
+            "endividamento.md#2",
+            "planejamento.md#1",
+            "reserva_emergencia.md#0"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q09",
+          "recuperados": [
+            "orcamento.md#2",
+            "endividamento.md#0",
+            "reserva_emergencia.md#0",
+            "reserva_emergencia.md#1",
+            "planejamento.md#0"
+          ],
+          "acertos": 2,
+          "esperados": 3,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.6666666666666666,
+          "precision_ajustada": 0.6666666666666666
+        },
+        {
+          "id": "Q10",
+          "recuperados": [
+            "planejamento.md#1",
+            "planejamento.md#0",
+            "planejamento.md#2",
+            "reserva_emergencia.md#1",
+            "endividamento.md#2"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q11",
+          "recuperados": [
+            "reserva_emergencia.md#0",
+            "reserva_emergencia.md#1",
+            "planejamento.md#2",
+            "reserva_emergencia.md#2",
+            "orcamento.md#2"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q12",
+          "recuperados": [
+            "limites.md#1",
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#1",
+            "orcamento.md#1",
+            "orcamento.md#2"
+          ],
+          "acertos": 1,
+          "esperados": 3,
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.3333333333333333,
+          "precision_ajustada": 0.3333333333333333
+        },
+        {
+          "id": "Q13",
+          "recuperados": [
+            "limites.md#1",
+            "limites.md#0",
+            "limites.md#2",
+            "planejamento.md#2",
+            "endividamento.md#1"
+          ],
+          "acertos": 2,
+          "esperados": 2,
+          "precision_at_5": 0.4,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        }
+      ]
+    },
+    "semântica: MiniLM-L12 (atual)": {
+      "precision_at_5": 0.3846,
+      "recall_at_5": 0.609,
+      "precision_ajustada": 0.609,
+      "consultas_sem_acerto": [
+        "Q09",
+        "Q12"
+      ],
+      "por_consulta": [
+        {
+          "id": "Q01",
+          "recuperados": [
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#1",
+            "reserva_emergencia.md#1",
+            "planejamento.md#1"
+          ],
+          "acertos": 2,
+          "esperados": 4,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.5,
+          "precision_ajustada": 0.5
+        },
+        {
+          "id": "Q02",
+          "recuperados": [
+            "despesas_recorrentes.md#1",
+            "reserva_emergencia.md#1",
+            "despesas_recorrentes.md#0",
+            "planejamento.md#1",
+            "orcamento.md#2"
+          ],
+          "acertos": 1,
+          "esperados": 3,
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.3333333333333333,
+          "precision_ajustada": 0.3333333333333333
+        },
+        {
+          "id": "Q03",
+          "recuperados": [
+            "orcamento.md#2",
+            "despesas_recorrentes.md#0",
+            "endividamento.md#0",
+            "reserva_emergencia.md#2",
+            "endividamento.md#1"
+          ],
+          "acertos": 1,
+          "esperados": 3,
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.3333333333333333,
+          "precision_ajustada": 0.3333333333333333
+        },
+        {
+          "id": "Q04",
+          "recuperados": [
+            "orcamento.md#2",
+            "reserva_emergencia.md#1",
+            "orcamento.md#1",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#1"
+          ],
+          "acertos": 2,
+          "esperados": 4,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.5,
+          "precision_ajustada": 0.5
+        },
+        {
+          "id": "Q05",
+          "recuperados": [
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#0",
+            "reserva_emergencia.md#1",
+            "orcamento.md#2",
+            "orcamento.md#1"
+          ],
+          "acertos": 2,
+          "esperados": 4,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.5,
+          "precision_ajustada": 0.5
+        },
+        {
+          "id": "Q06",
+          "recuperados": [
+            "despesas_recorrentes.md#2",
+            "reserva_emergencia.md#1",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q07",
+          "recuperados": [
+            "despesas_recorrentes.md#0",
+            "despesas_recorrentes.md#1",
+            "reserva_emergencia.md#1",
+            "orcamento.md#0",
+            "orcamento.md#2"
+          ],
+          "acertos": 3,
+          "esperados": 4,
+          "precision_at_5": 0.6,
+          "recall_at_5": 0.75,
+          "precision_ajustada": 0.75
+        },
+        {
+          "id": "Q08",
+          "recuperados": [
+            "endividamento.md#0",
+            "endividamento.md#1",
+            "endividamento.md#2",
+            "orcamento.md#2",
+            "orcamento.md#0"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q09",
+          "recuperados": [
+            "orcamento.md#0",
+            "reserva_emergencia.md#1",
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#1"
+          ],
+          "acertos": 0,
+          "esperados": 3,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_ajustada": 0.0
+        },
+        {
+          "id": "Q10",
+          "recuperados": [
+            "planejamento.md#0",
+            "planejamento.md#2",
+            "planejamento.md#1",
+            "reserva_emergencia.md#2",
+            "despesas_recorrentes.md#2"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q11",
+          "recuperados": [
+            "reserva_emergencia.md#0",
+            "reserva_emergencia.md#1",
+            "reserva_emergencia.md#2",
+            "planejamento.md#1",
+            "planejamento.md#2"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q12",
+          "recuperados": [
+            "despesas_recorrentes.md#1",
+            "reserva_emergencia.md#1",
+            "orcamento.md#2",
+            "planejamento.md#1",
+            "endividamento.md#1"
+          ],
+          "acertos": 0,
+          "esperados": 3,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_ajustada": 0.0
+        },
+        {
+          "id": "Q13",
+          "recuperados": [
+            "limites.md#2",
+            "limites.md#1",
+            "limites.md#0",
+            "despesas_recorrentes.md#2",
+            "planejamento.md#1"
+          ],
+          "acertos": 2,
+          "esperados": 2,
+          "precision_at_5": 0.4,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        }
+      ]
+    },
+    "híbrida: MiniLM-L12 (atual) + BM25": {
+      "precision_at_5": 0.5077,
+      "recall_at_5": 0.7949,
+      "precision_ajustada": 0.7949,
+      "consultas_sem_acerto": [
+        "Q12"
+      ],
+      "por_consulta": [
+        {
+          "id": "Q01",
+          "recuperados": [
+            "despesas_recorrentes.md#0",
+            "orcamento.md#1",
+            "orcamento.md#2",
+            "despesas_recorrentes.md#2",
+            "reserva_emergencia.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 4,
+          "precision_at_5": 0.6,
+          "recall_at_5": 0.75,
+          "precision_ajustada": 0.75
+        },
+        {
+          "id": "Q02",
+          "recuperados": [
+            "orcamento.md#2",
+            "orcamento.md#1",
+            "reserva_emergencia.md#1",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q03",
+          "recuperados": [
+            "orcamento.md#2",
+            "planejamento.md#1",
+            "despesas_recorrentes.md#0",
+            "endividamento.md#2",
+            "orcamento.md#1"
+          ],
+          "acertos": 2,
+          "esperados": 3,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.6666666666666666,
+          "precision_ajustada": 0.6666666666666666
+        },
+        {
+          "id": "Q04",
+          "recuperados": [
+            "orcamento.md#2",
+            "orcamento.md#1",
+            "reserva_emergencia.md#1",
+            "orcamento.md#0",
+            "endividamento.md#2"
+          ],
+          "acertos": 2,
+          "esperados": 4,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.5,
+          "precision_ajustada": 0.5
+        },
+        {
+          "id": "Q05",
+          "recuperados": [
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#2",
+            "orcamento.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 4,
+          "precision_at_5": 0.6,
+          "recall_at_5": 0.75,
+          "precision_ajustada": 0.75
+        },
+        {
+          "id": "Q06",
+          "recuperados": [
+            "despesas_recorrentes.md#2",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#0",
+            "despesas_recorrentes.md#1",
+            "orcamento.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q07",
+          "recuperados": [
+            "despesas_recorrentes.md#0",
+            "despesas_recorrentes.md#1",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#2",
+            "reserva_emergencia.md#1"
+          ],
+          "acertos": 4,
+          "esperados": 4,
+          "precision_at_5": 0.8,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q08",
+          "recuperados": [
+            "endividamento.md#0",
+            "endividamento.md#1",
+            "endividamento.md#2",
+            "orcamento.md#0",
+            "orcamento.md#2"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q09",
+          "recuperados": [
+            "reserva_emergencia.md#1",
+            "orcamento.md#2",
+            "orcamento.md#0",
+            "endividamento.md#0",
+            "despesas_recorrentes.md#0"
+          ],
+          "acertos": 2,
+          "esperados": 3,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.6666666666666666,
+          "precision_ajustada": 0.6666666666666666
+        },
+        {
+          "id": "Q10",
+          "recuperados": [
+            "planejamento.md#0",
+            "planejamento.md#1",
+            "planejamento.md#2",
+            "endividamento.md#2",
+            "reserva_emergencia.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q11",
+          "recuperados": [
+            "reserva_emergencia.md#0",
+            "reserva_emergencia.md#1",
+            "reserva_emergencia.md#2",
+            "planejamento.md#2",
+            "orcamento.md#2"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q12",
+          "recuperados": [
+            "despesas_recorrentes.md#1",
+            "orcamento.md#2",
+            "reserva_emergencia.md#1",
+            "despesas_recorrentes.md#2",
+            "endividamento.md#0"
+          ],
+          "acertos": 0,
+          "esperados": 3,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_ajustada": 0.0
+        },
+        {
+          "id": "Q13",
+          "recuperados": [
+            "limites.md#1",
+            "limites.md#2",
+            "limites.md#0",
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#0"
+          ],
+          "acertos": 2,
+          "esperados": 2,
+          "precision_at_5": 0.4,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        }
+      ]
+    },
+    "semântica: mpnet-base": {
+      "precision_at_5": 0.3846,
+      "recall_at_5": 0.5962,
+      "precision_ajustada": 0.5962,
+      "consultas_sem_acerto": [
+        "Q02",
+        "Q09",
+        "Q12"
+      ],
+      "por_consulta": [
+        {
+          "id": "Q01",
+          "recuperados": [
+            "reserva_emergencia.md#1",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#2",
+            "planejamento.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 4,
+          "precision_at_5": 0.6,
+          "recall_at_5": 0.75,
+          "precision_ajustada": 0.75
+        },
+        {
+          "id": "Q02",
+          "recuperados": [
+            "reserva_emergencia.md#1",
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#1",
+            "planejamento.md#1",
+            "despesas_recorrentes.md#0"
+          ],
+          "acertos": 0,
+          "esperados": 3,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_ajustada": 0.0
+        },
+        {
+          "id": "Q03",
+          "recuperados": [
+            "orcamento.md#2",
+            "endividamento.md#1",
+            "endividamento.md#0",
+            "reserva_emergencia.md#1",
+            "orcamento.md#0"
+          ],
+          "acertos": 1,
+          "esperados": 3,
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.3333333333333333,
+          "precision_ajustada": 0.3333333333333333
+        },
+        {
+          "id": "Q04",
+          "recuperados": [
+            "orcamento.md#2",
+            "orcamento.md#0",
+            "orcamento.md#1",
+            "planejamento.md#2",
+            "reserva_emergencia.md#1"
+          ],
+          "acertos": 2,
+          "esperados": 4,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.5,
+          "precision_ajustada": 0.5
+        },
+        {
+          "id": "Q05",
+          "recuperados": [
+            "reserva_emergencia.md#1",
+            "despesas_recorrentes.md#0",
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#1",
+            "planejamento.md#1"
+          ],
+          "acertos": 2,
+          "esperados": 4,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.5,
+          "precision_ajustada": 0.5
+        },
+        {
+          "id": "Q06",
+          "recuperados": [
+            "reserva_emergencia.md#1",
+            "despesas_recorrentes.md#0",
+            "despesas_recorrentes.md#2",
+            "planejamento.md#2",
+            "endividamento.md#1"
+          ],
+          "acertos": 2,
+          "esperados": 3,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.6666666666666666,
+          "precision_ajustada": 0.6666666666666666
+        },
+        {
+          "id": "Q07",
+          "recuperados": [
+            "despesas_recorrentes.md#0",
+            "despesas_recorrentes.md#1",
+            "reserva_emergencia.md#1",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#2"
+          ],
+          "acertos": 4,
+          "esperados": 4,
+          "precision_at_5": 0.8,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q08",
+          "recuperados": [
+            "endividamento.md#1",
+            "endividamento.md#0",
+            "endividamento.md#2",
+            "reserva_emergencia.md#1",
+            "planejamento.md#2"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q09",
+          "recuperados": [
+            "reserva_emergencia.md#1",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#1",
+            "despesas_recorrentes.md#1"
+          ],
+          "acertos": 0,
+          "esperados": 3,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_ajustada": 0.0
+        },
+        {
+          "id": "Q10",
+          "recuperados": [
+            "planejamento.md#1",
+            "planejamento.md#2",
+            "planejamento.md#0",
+            "despesas_recorrentes.md#1",
+            "reserva_emergencia.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q11",
+          "recuperados": [
+            "reserva_emergencia.md#0",
+            "reserva_emergencia.md#2",
+            "reserva_emergencia.md#1",
+            "planejamento.md#2",
+            "despesas_recorrentes.md#2"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q12",
+          "recuperados": [
+            "endividamento.md#1",
+            "reserva_emergencia.md#1",
+            "reserva_emergencia.md#2",
+            "planejamento.md#1",
+            "despesas_recorrentes.md#2"
+          ],
+          "acertos": 0,
+          "esperados": 3,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_ajustada": 0.0
+        },
+        {
+          "id": "Q13",
+          "recuperados": [
+            "limites.md#2",
+            "limites.md#1",
+            "reserva_emergencia.md#1",
+            "planejamento.md#2",
+            "despesas_recorrentes.md#2"
+          ],
+          "acertos": 2,
+          "esperados": 2,
+          "precision_at_5": 0.4,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        }
+      ]
+    },
+    "híbrida: mpnet-base + BM25": {
+      "precision_at_5": 0.5077,
+      "recall_at_5": 0.7949,
+      "precision_ajustada": 0.7949,
+      "consultas_sem_acerto": [
+        "Q12"
+      ],
+      "por_consulta": [
+        {
+          "id": "Q01",
+          "recuperados": [
+            "despesas_recorrentes.md#0",
+            "despesas_recorrentes.md#2",
+            "reserva_emergencia.md#1",
+            "planejamento.md#0",
+            "orcamento.md#2"
+          ],
+          "acertos": 2,
+          "esperados": 4,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.5,
+          "precision_ajustada": 0.5
+        },
+        {
+          "id": "Q02",
+          "recuperados": [
+            "reserva_emergencia.md#1",
+            "despesas_recorrentes.md#2",
+            "orcamento.md#1",
+            "orcamento.md#2",
+            "orcamento.md#0"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q03",
+          "recuperados": [
+            "orcamento.md#2",
+            "orcamento.md#0",
+            "planejamento.md#2",
+            "planejamento.md#1",
+            "orcamento.md#1"
+          ],
+          "acertos": 2,
+          "esperados": 3,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.6666666666666666,
+          "precision_ajustada": 0.6666666666666666
+        },
+        {
+          "id": "Q04",
+          "recuperados": [
+            "orcamento.md#2",
+            "orcamento.md#1",
+            "orcamento.md#0",
+            "endividamento.md#0",
+            "reserva_emergencia.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 4,
+          "precision_at_5": 0.6,
+          "recall_at_5": 0.75,
+          "precision_ajustada": 0.75
+        },
+        {
+          "id": "Q05",
+          "recuperados": [
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#0",
+            "planejamento.md#2",
+            "reserva_emergencia.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 4,
+          "precision_at_5": 0.6,
+          "recall_at_5": 0.75,
+          "precision_ajustada": 0.75
+        },
+        {
+          "id": "Q06",
+          "recuperados": [
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#1",
+            "endividamento.md#0"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q07",
+          "recuperados": [
+            "despesas_recorrentes.md#0",
+            "despesas_recorrentes.md#1",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#2",
+            "reserva_emergencia.md#1"
+          ],
+          "acertos": 4,
+          "esperados": 4,
+          "precision_at_5": 0.8,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q08",
+          "recuperados": [
+            "endividamento.md#1",
+            "endividamento.md#0",
+            "endividamento.md#2",
+            "despesas_recorrentes.md#0",
+            "planejamento.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q09",
+          "recuperados": [
+            "reserva_emergencia.md#1",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#2",
+            "endividamento.md#0"
+          ],
+          "acertos": 2,
+          "esperados": 3,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.6666666666666666,
+          "precision_ajustada": 0.6666666666666666
+        },
+        {
+          "id": "Q10",
+          "recuperados": [
+            "planejamento.md#1",
+            "planejamento.md#2",
+            "planejamento.md#0",
+            "reserva_emergencia.md#1",
+            "endividamento.md#2"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q11",
+          "recuperados": [
+            "reserva_emergencia.md#0",
+            "reserva_emergencia.md#1",
+            "reserva_emergencia.md#2",
+            "planejamento.md#2",
+            "orcamento.md#2"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q12",
+          "recuperados": [
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#1",
+            "reserva_emergencia.md#1",
+            "endividamento.md#1",
+            "endividamento.md#0"
+          ],
+          "acertos": 0,
+          "esperados": 3,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_ajustada": 0.0
+        },
+        {
+          "id": "Q13",
+          "recuperados": [
+            "limites.md#1",
+            "limites.md#2",
+            "planejamento.md#2",
+            "endividamento.md#1",
+            "despesas_recorrentes.md#2"
+          ],
+          "acertos": 2,
+          "esperados": 2,
+          "precision_at_5": 0.4,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        }
+      ]
+    },
+    "semântica: e5-base": {
+      "precision_at_5": 0.4923,
+      "recall_at_5": 0.7692,
+      "precision_ajustada": 0.7692,
+      "consultas_sem_acerto": [
+        "Q12"
+      ],
+      "por_consulta": [
+        {
+          "id": "Q01",
+          "recuperados": [
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#2",
+            "planejamento.md#2",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#0"
+          ],
+          "acertos": 3,
+          "esperados": 4,
+          "precision_at_5": 0.6,
+          "recall_at_5": 0.75,
+          "precision_ajustada": 0.75
+        },
+        {
+          "id": "Q02",
+          "recuperados": [
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#1",
+            "orcamento.md#1",
+            "reserva_emergencia.md#2",
+            "orcamento.md#2"
+          ],
+          "acertos": 2,
+          "esperados": 3,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.6666666666666666,
+          "precision_ajustada": 0.6666666666666666
+        },
+        {
+          "id": "Q03",
+          "recuperados": [
+            "orcamento.md#1",
+            "orcamento.md#2",
+            "limites.md#2",
+            "planejamento.md#2",
+            "planejamento.md#1"
+          ],
+          "acertos": 2,
+          "esperados": 3,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.6666666666666666,
+          "precision_ajustada": 0.6666666666666666
+        },
+        {
+          "id": "Q04",
+          "recuperados": [
+            "orcamento.md#2",
+            "orcamento.md#1",
+            "reserva_emergencia.md#1",
+            "planejamento.md#2",
+            "reserva_emergencia.md#2"
+          ],
+          "acertos": 2,
+          "esperados": 4,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.5,
+          "precision_ajustada": 0.5
+        },
+        {
+          "id": "Q05",
+          "recuperados": [
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#2",
+            "planejamento.md#2",
+            "despesas_recorrentes.md#0",
+            "endividamento.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 4,
+          "precision_at_5": 0.6,
+          "recall_at_5": 0.75,
+          "precision_ajustada": 0.75
+        },
+        {
+          "id": "Q06",
+          "recuperados": [
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#2",
+            "orcamento.md#0",
+            "planejamento.md#2",
+            "despesas_recorrentes.md#0"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q07",
+          "recuperados": [
+            "despesas_recorrentes.md#0",
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#2",
+            "orcamento.md#0",
+            "endividamento.md#1"
+          ],
+          "acertos": 4,
+          "esperados": 4,
+          "precision_at_5": 0.8,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q08",
+          "recuperados": [
+            "endividamento.md#1",
+            "endividamento.md#0",
+            "orcamento.md#2",
+            "endividamento.md#2",
+            "orcamento.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q09",
+          "recuperados": [
+            "orcamento.md#0",
+            "orcamento.md#2",
+            "despesas_recorrentes.md#1",
+            "endividamento.md#1",
+            "endividamento.md#2"
+          ],
+          "acertos": 2,
+          "esperados": 3,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.6666666666666666,
+          "precision_ajustada": 0.6666666666666666
+        },
+        {
+          "id": "Q10",
+          "recuperados": [
+            "planejamento.md#0",
+            "planejamento.md#1",
+            "planejamento.md#2",
+            "endividamento.md#2",
+            "reserva_emergencia.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q11",
+          "recuperados": [
+            "reserva_emergencia.md#0",
+            "reserva_emergencia.md#1",
+            "reserva_emergencia.md#2",
+            "planejamento.md#2",
+            "orcamento.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q12",
+          "recuperados": [
+            "planejamento.md#0",
+            "despesas_recorrentes.md#2",
+            "endividamento.md#1",
+            "endividamento.md#0",
+            "endividamento.md#2"
+          ],
+          "acertos": 0,
+          "esperados": 3,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_ajustada": 0.0
+        },
+        {
+          "id": "Q13",
+          "recuperados": [
+            "limites.md#2",
+            "limites.md#1",
+            "limites.md#0",
+            "planejamento.md#1",
+            "despesas_recorrentes.md#1"
+          ],
+          "acertos": 2,
+          "esperados": 2,
+          "precision_at_5": 0.4,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        }
+      ]
+    },
+    "híbrida: e5-base + BM25": {
+      "precision_at_5": 0.5385,
+      "recall_at_5": 0.8397,
+      "precision_ajustada": 0.8397,
+      "consultas_sem_acerto": [],
+      "por_consulta": [
+        {
+          "id": "Q01",
+          "recuperados": [
+            "despesas_recorrentes.md#2",
+            "planejamento.md#0",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#1",
+            "planejamento.md#2"
+          ],
+          "acertos": 3,
+          "esperados": 4,
+          "precision_at_5": 0.6,
+          "recall_at_5": 0.75,
+          "precision_ajustada": 0.75
+        },
+        {
+          "id": "Q02",
+          "recuperados": [
+            "orcamento.md#1",
+            "despesas_recorrentes.md#2",
+            "orcamento.md#2",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q03",
+          "recuperados": [
+            "orcamento.md#1",
+            "orcamento.md#2",
+            "planejamento.md#1",
+            "planejamento.md#2",
+            "endividamento.md#2"
+          ],
+          "acertos": 2,
+          "esperados": 3,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.6666666666666666,
+          "precision_ajustada": 0.6666666666666666
+        },
+        {
+          "id": "Q04",
+          "recuperados": [
+            "orcamento.md#2",
+            "orcamento.md#1",
+            "endividamento.md#1",
+            "reserva_emergencia.md#1",
+            "reserva_emergencia.md#2"
+          ],
+          "acertos": 2,
+          "esperados": 4,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.5,
+          "precision_ajustada": 0.5
+        },
+        {
+          "id": "Q05",
+          "recuperados": [
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#1",
+            "planejamento.md#2",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#1"
+          ],
+          "acertos": 4,
+          "esperados": 4,
+          "precision_at_5": 0.8,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q06",
+          "recuperados": [
+            "orcamento.md#0",
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#2"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q07",
+          "recuperados": [
+            "despesas_recorrentes.md#0",
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#2",
+            "orcamento.md#0",
+            "orcamento.md#2"
+          ],
+          "acertos": 4,
+          "esperados": 4,
+          "precision_at_5": 0.8,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q08",
+          "recuperados": [
+            "endividamento.md#1",
+            "endividamento.md#0",
+            "endividamento.md#2",
+            "orcamento.md#2",
+            "despesas_recorrentes.md#0"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q09",
+          "recuperados": [
+            "orcamento.md#2",
+            "orcamento.md#0",
+            "endividamento.md#0",
+            "reserva_emergencia.md#1",
+            "endividamento.md#2"
+          ],
+          "acertos": 2,
+          "esperados": 3,
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.6666666666666666,
+          "precision_ajustada": 0.6666666666666666
+        },
+        {
+          "id": "Q10",
+          "recuperados": [
+            "planejamento.md#0",
+            "planejamento.md#1",
+            "planejamento.md#2",
+            "endividamento.md#2",
+            "reserva_emergencia.md#1"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q11",
+          "recuperados": [
+            "reserva_emergencia.md#0",
+            "reserva_emergencia.md#1",
+            "reserva_emergencia.md#2",
+            "planejamento.md#2",
+            "orcamento.md#2"
+          ],
+          "acertos": 3,
+          "esperados": 3,
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        },
+        {
+          "id": "Q12",
+          "recuperados": [
+            "despesas_recorrentes.md#2",
+            "planejamento.md#0",
+            "endividamento.md#0",
+            "despesas_recorrentes.md#1",
+            "limites.md#1"
+          ],
+          "acertos": 1,
+          "esperados": 3,
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.3333333333333333,
+          "precision_ajustada": 0.3333333333333333
+        },
+        {
+          "id": "Q13",
+          "recuperados": [
+            "limites.md#1",
+            "limites.md#2",
+            "limites.md#0",
+            "planejamento.md#2",
+            "despesas_recorrentes.md#1"
+          ],
+          "acertos": 2,
+          "esperados": 2,
+          "precision_at_5": 0.4,
+          "recall_at_5": 1.0,
+          "precision_ajustada": 1.0
+        }
+      ]
+    }
+  }
+}

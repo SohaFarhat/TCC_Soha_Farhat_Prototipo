@@ -1,0 +1,11 @@
+.venv/
+.venv_backup/
+venv/
+__pycache__/
+*.pyc
+.env
+dados/financeiro.db
+dados/chroma/
+dados/backups/
+.pytest_cache/
+dados/*.db

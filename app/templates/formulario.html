@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{# Um único formulário serve para cadastrar e para editar: main.py envia o título
+   (titulo_do_formulario), o endereço de envio (acao_do_formulario) e os valores iniciais. #}
+
+{% block titulo %}{{ titulo_do_formulario }}{% endblock %}
+
+{% block conteudo %}
+
+<h1>{{ titulo_do_formulario }}</h1>
+<p class="descricao-perfil">
+    Lançamento simulado do perfil {{ perfil.id }} — {{ perfil.nome }}.
+</p>
+
+{# POST porque grava dados. Os campos começam com "valores": vazios no cadastro, os do
+   lançamento na edição, ou o que o usuário digitou quando a validação do servidor falha
+   (assim ele não perde o que já tinha preenchido). O perfil vai num campo oculto. #}
+<form class="formulario" method="post" action="{{ acao_do_formulario }}">
+    <input type="hidden" name="perfil_id" value="{{ perfil.id }}">
+
+    {# Tipo: a opção igual a valores.tipo vem marcada (no cadastro, "despesa"). #}
+    <div class="campo">
+        <label for="tipo">Tipo <span class="obrigatorio">*</span></label>
+        <select id="tipo" name="tipo" required>
+            <option value="despesa" {% if valores.tipo=='despesa' %}selected{% endif %}>Despesa</option>
+            <option value="receita" {% if valores.tipo=='receita' %}selected{% endif %}>Receita</option>
+        </select>
+        <small>Define se o valor entra ou sai do saldo.</small>
+    </div>
+
+    {# Categoria: as duas partes da comparação passam por |string porque valores.categoria_id
+       pode ser número (edição ou reenvio) ou texto vazio (cadastro novo). data-tipo guarda o
+       tipo da categoria, mas nenhum script atual o lê: quem confere se a categoria é do
+       mesmo tipo do lançamento é o servidor (app/crud.py). #}
+    <div class="campo">
+        <label for="categoria_id">Categoria <span class="obrigatorio">*</span></label>
+        <select id="categoria_id" name="categoria_id" required>
+            {% for categoria in categorias %}
+            <option value="{{ categoria.id }}" data-tipo="{{ categoria.tipo }}"
+                    {% if categoria.id|string == valores.categoria_id|string %}selected{% endif %}>
+                {{ categoria.nome }} ({{ categoria.tipo }})
+            </option>
+            {% endfor %}
+        </select>
+        <small>A categoria precisa ser do mesmo tipo do lançamento.</small>
+    </div>
+
+    {# Descrição: required e maxlength barram no navegador; o servidor repete o limite de 120
+       caracteres (app/crud.py), porque o limite do navegador pode ser contornado. #}
+    <div class="campo">
+        <label for="descricao">Descrição <span class="obrigatorio">*</span></label>
+        <input type="text" id="descricao" name="descricao" maxlength="120" required
+               value="{{ valores.descricao }}" placeholder="Ex.: Compra no supermercado">
+        <small>Descrições iguais em meses diferentes ajudam a identificar despesas recorrentes.</small>
+    </div>
+
+    {# Valor: campo de texto (e não type="number") para aceitar a vírgula brasileira
+       ("250,00"); o servidor converte o texto em número. inputmode="decimal" abre o
+       teclado numérico no celular. #}
+    <div class="campo">
+        <label for="valor">Valor (R$) <span class="obrigatorio">*</span></label>
+        <input type="text" id="valor" name="valor" required
+               value="{{ valores.valor }}" placeholder="Ex.: 250,00" inputmode="decimal">
+        <small>Sempre positivo. Aceita 250,00 ou 250.00.</small>
+    </div>
+
+    {# Data: type="date" usa o calendário nativo e envia AAAA-MM-DD; o servidor recusa
+       datas futuras. #}
+    <div class="campo">
+        <label for="data">Data <span class="obrigatorio">*</span></label>
+        <input type="date" id="data" name="data" required value="{{ valores.data }}">
+        <small>Não pode ser uma data futura.</small>
+    </div>
+
+    {# Cancelar é um link de volta à listagem do mesmo perfil, sem enviar nada. #}
+    <div class="campo campo-botoes">
+        <button type="submit" class="botao">Salvar</button>
+        <a class="botao secundario" href="/lancamentos?perfil={{ perfil.id }}">Cancelar</a>
+    </div>
+</form>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{# Lista das consultas ao assistente do perfil escolhido no topo (rota /logs, RF16). Os
+   indicadores e a tabela vêm de app/logs.py, filtrados pelo mesmo perfil. #}
+
+{% block titulo %}Logs{% endblock %}
+
+{% block conteudo %}
+
+<h1>Logs das consultas ao assistente</h1>
+<p class="descricao-perfil">
+    Toda pergunta feita ao assistente gera um registro, mesmo quando o modelo
+    de linguagem falha. É esse registro que torna cada resposta reconstituível
+    e auditável (requisito RNF04).
+</p>
+
+{# Quatro cartões de indicadores (sem clique, ao contrário dos do Início): total de
+   consultas, percentual de logs completos, tempo médio e quantidade de consultas com erro. #}
+<section class="cartoes">
+    <article class="cartao">
+        <h3>Consultas registradas</h3>
+        <p class="valor">{{ indicadores.total_consultas }}</p>
+        <p class="detalhe">no perfil {{ perfil.id }} — {{ perfil.nome }}</p>
+    </article>
+    <article class="cartao">
+        <h3>Logs completos</h3>
+        <p class="valor">{{ indicadores.percentual_logs_completos | percentual }}</p>
+        <p class="detalhe">{{ indicadores.logs_completos }} de {{ indicadores.total_consultas }} com todos os campos</p>
+    </article>
+    <article class="cartao">
+        <h3>Tempo médio de resposta</h3>
+        <p class="valor">{{ indicadores.tempo_medio_resposta | segundos }}</p>
+        <p class="detalhe">inclui cálculo, recuperação e geração</p>
+    </article>
+    {# O número fica vermelho (classe negativo) só quando há pelo menos uma consulta com erro. #}
+    <article class="cartao">
+        <h3>Consultas com erro</h3>
+        <p class="valor {% if indicadores.consultas_com_erro %}negativo{% endif %}">
+            {{ indicadores.consultas_com_erro }}
+        </p>
+        <p class="detalhe">falhas de LLM ou de recuperação registradas</p>
+    </article>
+</section>
+
+{# Não há filtro de perfil nesta página: o perfil é o do seletor do topo, que recarrega a
+   lista ao ser trocado. #}
+<h2>Registros do perfil {{ perfil.id }} — {{ perfil.nome }}</h2>
+<p class="detalhe">Para ver outro perfil, troque o perfil no topo da página.</p>
+
+{# Tabela de consultas; data-titulo dá o rótulo de cada célula no modo cartão do celular. #}
+<div class="tabela-rolagem">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Data e hora</th>
+                <th>Perfil</th>
+                <th>Pergunta</th>
+                <th>Tipo</th>
+                <th class="direita">Chunks</th>
+                <th class="direita">Tempo</th>
+                <th>Situação</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {# Uma linha por consulta; data_hora_br mostra a data e a hora como DD/MM/AAAA HH:MM. #}
+            {% for consulta in consultas %}
+            <tr>
+                <td data-titulo="#">{{ consulta.id }}</td>
+                <td data-titulo="Data e hora">{{ consulta.data_hora | data_hora_br }}</td>
+                <td data-titulo="Perfil">{{ consulta.perfil_id }} — {{ consulta.perfil_nome }}</td>
+                <td data-titulo="Pergunta">{{ consulta.pergunta }}</td>
+                <td data-titulo="Tipo"><code>{{ consulta.tipo_consulta }}</code></td>
+                <td data-titulo="Chunks" class="direita">{{ consulta.quantidade_chunks }}</td>
+                <td data-titulo="Tempo" class="direita">{{ consulta.tempo_resposta | segundos }}</td>
+                {# Situação: reaproveita as etiquetas vermelha (despesa) e verde (receita) do CSS
+                   para "com erro" e "ok". #}
+                <td data-titulo="Situação">
+                    {% if consulta.erro %}
+                    <span class="etiqueta etiqueta-despesa">com erro</span>
+                    {% else %}
+                    <span class="etiqueta etiqueta-receita">ok</span>
+                    {% endif %}
+                </td>
+                {# Link para o detalhe do log, levando o perfil do topo junto. #}
+                <td data-titulo="Detalhes" class="direita">
+                    <a href="/logs/{{ consulta.id }}?perfil={{ perfil_selecionado }}">detalhes</a>
+                </td>
+            </tr>
+            {# Sem consultas no perfil: mensagem com link para o assistente. #}
+            {% else %}
+            <tr>
+                <td colspan="9">
+                    Nenhuma consulta registrada ainda para este perfil.
+                    <a href="/assistente?perfil={{ perfil_selecionado }}">Faça uma pergunta ao assistente.</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

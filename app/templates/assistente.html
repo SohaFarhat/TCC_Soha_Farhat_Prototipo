@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{# Página do assistente (rotas GET e POST /assistente em app/main.py). No GET mostra só a
+   pergunta; no POST a mesma página volta com "resultado" preenchido. #}
+
+{% block titulo %}Assistente{% endblock %}
+
+{% block conteudo %}
+
+<!-- Aviso obrigatorio sobre o carater educativo (requisito RNF08) -->
+{# Fica no topo, antes do campo de pergunta, para ser lido antes de qualquer consulta. #}
+<div class="aviso-ia">
+    <strong>Antes de perguntar:</strong> este assistente tem finalidade
+    exclusivamente educativa. Os valores financeiros são calculados pelo próprio
+    sistema (módulo determinístico) e a inteligência artificial apenas os explica —
+    ela não faz contas. O assistente não recomenda produtos financeiros, não faz
+    aconselhamento individual e não substitui profissionais. Os dados são simulados.
+</div>
+
+<!-- Situacao do LLM: avisa antes, em vez de o usuario descobrir com um erro -->
+{# llm_disponivel e mensagem_llm vêm de llm.verificar_disponibilidade(), chamada a cada
+   abertura da página. #}
+{% if not llm_disponivel %}
+<p class="alerta alerta-erro">{{ mensagem_llm }}</p>
+{% endif %}
+
+{# Sem o índice vetorial a recuperação RAG não funciona; o aviso diz o comando que o cria. #}
+{% if not indice_pronto %}
+<p class="alerta alerta-erro">
+    A base de conhecimento ainda não foi indexada. Execute
+    <code>python scripts/indexar_conhecimento.py</code> para que a recuperação
+    RAG funcione.
+</p>
+{% endif %}
+
+<h2>Sua pergunta</h2>
+
+{# Botões de exemplo (lista EXEMPLOS_DE_PERGUNTAS de main.py). type="button" impede que
+   enviem o formulário; app.js copia o texto do botão para o campo da pergunta. #}
+<p><strong>Exemplos</strong> (clique para preencher o campo):</p>
+<div class="exemplos-perguntas">
+    {% for exemplo in exemplos %}
+    <button type="button">{{ exemplo }}</button>
+    {% endfor %}
+</div>
+
+{# Formulário POST com o perfil oculto e a pergunta. O id "formulario-pergunta" é usado por
+   app.js para mostrar o indicador e desativar o botão durante o envio. #}
+<form class="formulario" id="formulario-pergunta" method="post" action="/assistente">
+    <input type="hidden" name="perfil_id" value="{{ perfil.id }}">
+
+    {# pergunta_enviada repõe no campo a pergunta já feita, quando a página volta com a
+       resposta; maxlength limita o tamanho do texto enviado. #}
+    <div class="campo">
+        <label for="pergunta">Escreva a pergunta em linguagem natural</label>
+        <textarea id="pergunta" name="pergunta" required maxlength="400"
+                  placeholder="Ex.: Qual foi minha maior categoria de gasto neste mês?">{{ pergunta_enviada }}</textarea>
+    </div>
+
+    <div class="campo campo-botoes">
+        <button type="submit" class="botao" id="botao-perguntar">Consultar</button>
+    </div>
+
+    <!-- Indicador simples de processamento, exibido por app.js ao enviar -->
+    {# Escondido pelo CSS até app.js acrescentar a classe "visivel". #}
+    <div class="carregando" id="indicador-carregando">
+        <span class="girando"></span>
+        <span>Consultando o assistente. A primeira consulta pode demorar mais,
+              porque o modelo de embeddings é carregado na memória.</span>
+    </div>
+</form>
+
+<!-- ----------------------------------------------------------------------
+     RESULTADO
+------------------------------------------------------------------------ -->
+{# Todo o bloco abaixo só aparece depois de uma pergunta (POST), quando há "resultado". #}
+{% if resultado %}
+
+{# O id é o destino da rolagem feita por app.js quando a resposta chega. #}
+<h2 id="titulo-resposta">Resposta do assistente</h2>
+
+{# Erro registrado durante o fluxo (LLM ou recuperação): mostrado sem esconder o restante. #}
+{% if resultado.erro %}
+<p class="alerta alerta-erro">
+    <strong>Ocorreu um problema:</strong> {{ resultado.erro }}
+</p>
+{% endif %}
+
+{# O filtro "negrito" (app/formatos.py) escapa o texto do modelo e só então troca **texto**
+   por <strong>: qualquer HTML escrito pelo modelo aparece como texto, nunca é executado.
+   Sem resposta textual, avisa que os cálculos continuam válidos e aponta o log da falha. #}
+{% if resultado.resposta %}
+<div class="resposta-assistente">{{ resultado.resposta | negrito }}</div>
+{% else %}
+<p class="alerta alerta-erro">
+    Não foi possível gerar a explicação textual. Os cálculos determinísticos
+    abaixo continuam válidos e a falha foi registrada no log
+    <a href="/logs/{{ resultado.consulta_id }}">#{{ resultado.consulta_id }}</a>.
+</p>
+{% endif %}
+
+{# Metadados da consulta: número do log, tipo identificado, período, origem, tempo (filtro
+   "segundos" dá "1,23 s") e parâmetros do modelo e da recuperação. Período e origem só
+   aparecem quando foram preenchidos. #}
+<div class="metadados">
+    <span class="metadado">Log #{{ resultado.consulta_id }}</span>
+    <span class="metadado">Tipo identificado: {{ resultado.rotulo_do_tipo }}</span>
+    {% if resultado.periodo_considerado %}
+    <span class="metadado">Período: {{ resultado.periodo_considerado }}</span>
+    {% endif %}
+    {% if resultado.origem_resposta %}
+    <span class="metadado">Origem: {{ resultado.origem_resposta }}</span>
+    {% endif %}
+    <span class="metadado">Tempo de resposta: {{ resultado.tempo_resposta | segundos }}</span>
+    <span class="metadado">{{ resultado.llm_provedor }} / {{ resultado.llm_modelo }}</span>
+    <span class="metadado">Temperatura: {{ resultado.llm_temperatura }}</span>
+    <span class="metadado">top-k: {{ resultado.top_k }}</span>
+</div>
+
+<p class="descricao-perfil">
+    Explicação educativa gerada por IA sobre dados simulados. Confira sempre os
+    valores na seção "Dados utilizados" abaixo.
+</p>
+
+<!-- Rastreabilidade: os dados e os trechos que fundamentaram a resposta -->
+{# Seção "dados utilizados" (RF15): o resultado do cálculo e os trechos recuperados. #}
+<h2>Dados utilizados nesta resposta</h2>
+
+{# <details open>: começa aberto, mas o usuário pode recolher. Mostra a função de cálculo
+   chamada e o resultado em JSON formatado (<pre> preserva a indentação). #}
+<details class="bloco" open>
+    <summary>Resultados determinísticos (calculados pelo sistema, não pela IA)</summary>
+    <p class="descricao-perfil">
+        Cálculo executado: <code>{{ resultado.calculo_executado }}</code>
+    </p>
+    <pre class="json">{{ resultado.resultado_formatado }}</pre>
+</details>
+
+{# Trechos (chunks) recuperados da base de conhecimento para fundamentar a resposta; o título
+   compara quantos vieram com o top-k pedido. #}
+<details class="bloco" open>
+    <summary>
+        Trechos recuperados da base de conhecimento
+        ({{ resultado.trechos | length }} de {{ resultado.top_k }})
+    </summary>
+
+    {# Um cartão por trecho: posição, documento de origem, id do chunk e pontuações. BM25 e
+       RRF só aparecem quando a busca foi híbrida (pontuacao_rrf preenchida). #}
+    {% for trecho in resultado.trechos %}
+    <div class="chunk">
+        <div class="chunk-cabecalho">
+            <span><strong>{{ trecho.posicao }}º</strong> — {{ trecho.documento }}
+                  <code>{{ trecho.chunk_id }}</code></span>
+            <span>similaridade cosseno (vetorial): {{ trecho.similaridade }}
+                {% if trecho.pontuacao_rrf is not none %}
+                · BM25: {{ trecho.pontuacao_bm25 }} · RRF (ordem): {{ trecho.pontuacao_rrf }}
+                {% endif %}</span>
+        </div>
+        <p class="chunk-texto">{{ trecho.texto }}</p>
+        <!-- Barra proporcional a similaridade, so para facilitar a leitura -->
+        {# A largura em % (similaridade × 100, uma casa decimal) vai no atributo data-largura;
+           o script logo abaixo a aplica no style da barra. #}
+        <div class="barra-similaridade">
+            <span data-largura="{{ (trecho.similaridade * 100) | round(1) }}"></span>
+        </div>
+    </div>
+    {% else %}
+    <p>Nenhum trecho foi recuperado.</p>
+    {% endfor %}
+</details>
+
+{# Script embutido que aplica a largura das barras: lê data-largura de cada barra, converte em
+   número e limita entre 0 e 100%; valor inválido (não numérico) vira 0%. Roda aqui, logo
+   depois das barras, que já existem na página nesse ponto. #}
+<script>
+    document.querySelectorAll('.barra-similaridade span[data-largura]')
+        .forEach(function (barra) {
+            const largura = Number(barra.dataset.largura);
+
+            barra.style.width = Number.isFinite(largura)
+                ? Math.min(100, Math.max(0, largura)) + '%'
+                : '0%';
+        });
+</script>
+
+{# Atalho para o log completo desta consulta, na página de detalhe dos logs. #}
+<div class="acoes-rapidas">
+    <a class="botao secundario" href="/logs/{{ resultado.consulta_id }}">
+        Ver o log completo desta consulta
+    </a>
+</div>
+
+{% endif %}
+
+{% endblock %}
+
+{# Esta página carrega só app.js (exemplos e indicador de envio), sem o Chart.js: não há
+   gráficos aqui, e desenharGraficos() sai sem fazer nada quando Chart não existe. #}
+{% block scripts %}
+<script src="{{ estatico('js/app.js') }}"></script>
+{% endblock %}

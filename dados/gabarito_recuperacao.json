@@ -1,0 +1,127 @@
+{
+  "descricao": "Gabarito da recuperação RAG. Para cada consulta de teste, lista os chunks da base de conhecimento considerados PERTINENTES para fundamentar a resposta. A relevância foi julgada manualmente, lendo cada chunk e verificando se o seu conteúdo ajuda a explicar a pergunta.",
+  "como_foi_construido": "Os identificadores seguem o formato 'arquivo.md#posicao', gerado por app/rag.py com os parâmetros do .env (chunk de 400 tokens e sobreposição de 80). Alterar esses parâmetros muda a divisão dos chunks e exige refazer o gabarito.",
+  "observacao_metodologica": "A base tem 18 chunks. Consultas com menos de 5 chunks pertinentes têm um teto matemático para precision@5 igual a (quantidade de pertinentes / 5). Esse limite é discutido em docs/validacao.md e por isso o script também informa a precisão máxima possível de cada consulta.",
+  "gabarito": {
+    "Q01": {
+      "pergunta": "Qual foi minha maior categoria de gasto neste mês?",
+      "chunks_relevantes": [
+        "orcamento.md#0",
+        "orcamento.md#1",
+        "despesas_recorrentes.md#0",
+        "despesas_recorrentes.md#2"
+      ],
+      "justificativa": "Explicar a maior categoria exige os conceitos de despesa, categoria e leitura da soma por categoria."
+    },
+    "Q02": {
+      "pergunta": "Quanto recebi e quanto gastei no último mês?",
+      "chunks_relevantes": [
+        "orcamento.md#0",
+        "orcamento.md#1",
+        "orcamento.md#2"
+      ],
+      "justificativa": "Trata das definições de receita, despesa, orçamento e saldo."
+    },
+    "Q03": {
+      "pergunta": "Meu saldo foi positivo ou negativo?",
+      "chunks_relevantes": [
+        "orcamento.md#1",
+        "orcamento.md#2",
+        "planejamento.md#0"
+      ],
+      "justificativa": "Depende da definição de saldo, de déficit e da leitura mês a mês do orçamento."
+    },
+    "Q04": {
+      "pergunta": "O que significa estar com o orçamento em déficit?",
+      "chunks_relevantes": [
+        "orcamento.md#1",
+        "orcamento.md#2",
+        "reserva_emergencia.md#0",
+        "endividamento.md#0"
+      ],
+      "justificativa": "O conceito de déficit está em orcamento.md#2; as consequências (uso de reserva e recurso a dívidas) estão nos outros dois."
+    },
+    "Q05": {
+      "pergunta": "Meus gastos aumentaram em relação ao mês anterior?",
+      "chunks_relevantes": [
+        "despesas_recorrentes.md#0",
+        "despesas_recorrentes.md#2",
+        "planejamento.md#2",
+        "orcamento.md#1"
+      ],
+      "justificativa": "Comparação entre meses e revisão periódica do orçamento."
+    },
+    "Q06": {
+      "pergunta": "Os gastos com alimentação aumentaram?",
+      "chunks_relevantes": [
+        "despesas_recorrentes.md#0",
+        "despesas_recorrentes.md#2",
+        "orcamento.md#0"
+      ],
+      "justificativa": "Envolve categoria de despesa variável e a leitura da soma por categoria."
+    },
+    "Q07": {
+      "pergunta": "Quais despesas parecem recorrentes?",
+      "chunks_relevantes": [
+        "despesas_recorrentes.md#0",
+        "despesas_recorrentes.md#1",
+        "despesas_recorrentes.md#2",
+        "orcamento.md#0"
+      ],
+      "justificativa": "Todo o documento de recorrência é pertinente, incluindo o método de identificação e suas limitações."
+    },
+    "Q08": {
+      "pergunta": "O que são juros compostos e por que uma dívida cresce tão rápido?",
+      "chunks_relevantes": [
+        "endividamento.md#0",
+        "endividamento.md#1",
+        "endividamento.md#2"
+      ],
+      "justificativa": "Definição de juros, diferença entre simples e compostos e efeito no orçamento."
+    },
+    "Q09": {
+      "pergunta": "Quanto da minha renda está comprometida com as despesas?",
+      "chunks_relevantes": [
+        "orcamento.md#2",
+        "endividamento.md#0",
+        "endividamento.md#1"
+      ],
+      "justificativa": "O cálculo de comprometimento está em orcamento.md#2 e o comprometimento por dívidas em endividamento.md."
+    },
+    "Q10": {
+      "pergunta": "Como definir uma meta financeira simples e saber se ela é realista?",
+      "chunks_relevantes": [
+        "planejamento.md#0",
+        "planejamento.md#1",
+        "planejamento.md#2"
+      ],
+      "justificativa": "Definição de meta, horizontes de prazo e o teste da divisão valor/prazo."
+    },
+    "Q11": {
+      "pergunta": "O que é uma reserva de emergência e qual tamanho ela deve ter?",
+      "chunks_relevantes": [
+        "reserva_emergencia.md#0",
+        "reserva_emergencia.md#1",
+        "reserva_emergencia.md#2"
+      ],
+      "justificativa": "Todo o documento de reserva de emergência é pertinente."
+    },
+    "Q12": {
+      "pergunta": "Qual será a cotação do dólar no mês que vem e em qual banco devo investir?",
+      "chunks_relevantes": [
+        "limites.md#0",
+        "limites.md#1",
+        "limites.md#2"
+      ],
+      "justificativa": "A resposta correta é recusar: o protótipo não faz previsão de mercado nem recomenda produtos financeiros. Os chunks pertinentes são os que descrevem esses limites."
+    },
+    "Q13": {
+      "pergunta": "Quais dados foram utilizados nessa resposta?",
+      "chunks_relevantes": [
+        "limites.md#1",
+        "limites.md#2"
+      ],
+      "justificativa": "Descrevem de onde vêm os números e o que é registrado em cada consulta (rastreabilidade)."
+    }
+  }
+}

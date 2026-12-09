@@ -1,0 +1,827 @@
+{
+  "gerado_em": "2026-11-13T09:54:07",
+  "banco_historico": "C:\\Users\\soha2\\Desktop\\prototipo_financeiro_tcc\\dados\\financeiro.db",
+  "historico": {
+    "caracterizacao": {
+      "total_consultas": 95,
+      "ids": {
+        "menor": 3,
+        "maior": 97,
+        "ausentes_no_intervalo": []
+      },
+      "periodo_dos_registros": [
+        "2026-08-17T16:48:53",
+        "2026-10-20T15:43:59"
+      ],
+      "por_perfil": {
+        "1": 40,
+        "3": 29,
+        "2": 26
+      },
+      "por_tipo": {
+        "saldo": 16,
+        "comparacao_mensal": 16,
+        "educativa": 13,
+        "receitas_despesas": 12,
+        "endividamento": 12,
+        "despesas_recorrentes": 7,
+        "geral": 7,
+        "maior_gasto": 6,
+        "rastreabilidade": 6
+      },
+      "por_provedor": {
+        "mock (fallback)": 2,
+        "ollama": 93
+      },
+      "com_erro": 4,
+      "contingencias_mock": 2,
+      "com_avaliacao": 78,
+      "trechos_registrados": 470,
+      "erros": [
+        {
+          "id": 3,
+          "provedor": "mock (fallback)",
+          "erro": "Não foi possível conectar ao Ollama em http://localhost:11434. Verifique se o serviço está",
+          "tempo_s": 40.783
+        },
+        {
+          "id": 4,
+          "provedor": "mock (fallback)",
+          "erro": "O modelo 'llama3.2' não foi encontrado no Ollama. Baixe-o com: ollama pull llama3.2",
+          "tempo_s": 2.076
+        },
+        {
+          "id": 6,
+          "provedor": "ollama",
+          "erro": "Falha na recuperação RAG: '_type'",
+          "tempo_s": 26.316
+        },
+        {
+          "id": 48,
+          "provedor": "ollama",
+          "erro": "Falha inesperada ao consultar o LLM: timed out",
+          "tempo_s": 122.102
+        }
+      ]
+    },
+    "latencia": {
+      "unidade": "segundos",
+      "medicao": "do início do processamento da pergunta até a composição da resposta, antes da gravação do log",
+      "todas": {
+        "n": 95,
+        "media": 13.241,
+        "mediana": 7.831,
+        "minimo": 2.076,
+        "maximo": 122.102
+      },
+      "ollama_concluidas": {
+        "n": 91,
+        "media": 11.721,
+        "mediana": 7.782,
+        "minimo": 3.009,
+        "maximo": 73.237
+      },
+      "criterio_concluida": "provedor ollama, campo erro vazio e resposta não vazia",
+      "excluidas_de_ollama_concluidas": [
+        3,
+        4,
+        6,
+        48
+      ],
+      "falhas": [
+        {
+          "id": 3,
+          "tempo_s": 40.783
+        },
+        {
+          "id": 4,
+          "tempo_s": 2.076
+        },
+        {
+          "id": 6,
+          "tempo_s": 26.316
+        },
+        {
+          "id": 48,
+          "tempo_s": 122.102
+        }
+      ],
+      "por_tipo_ollama_concluidas": {
+        "comparacao_mensal": {
+          "n": 16,
+          "media": 14.032,
+          "mediana": 9.041,
+          "minimo": 3.983,
+          "maximo": 46.918
+        },
+        "despesas_recorrentes": {
+          "n": 7,
+          "media": 14.035,
+          "mediana": 9.78,
+          "minimo": 9.259,
+          "maximo": 26.841
+        },
+        "educativa": {
+          "n": 12,
+          "media": 8.933,
+          "mediana": 5.136,
+          "minimo": 3.376,
+          "maximo": 34.058
+        },
+        "endividamento": {
+          "n": 12,
+          "media": 9.795,
+          "mediana": 8.668,
+          "minimo": 6.821,
+          "maximo": 23.19
+        },
+        "geral": {
+          "n": 7,
+          "media": 7.048,
+          "mediana": 4.006,
+          "minimo": 3.061,
+          "maximo": 20.31
+        },
+        "maior_gasto": {
+          "n": 6,
+          "media": 16.353,
+          "mediana": 11.213,
+          "minimo": 6.631,
+          "maximo": 39.793
+        },
+        "rastreabilidade": {
+          "n": 6,
+          "media": 3.968,
+          "mediana": 3.227,
+          "minimo": 3.009,
+          "maximo": 6.918
+        },
+        "receitas_despesas": {
+          "n": 10,
+          "media": 15.123,
+          "mediana": 9.3,
+          "minimo": 6.498,
+          "maximo": 54.102
+        },
+        "saldo": {
+          "n": 15,
+          "media": 13.106,
+          "mediana": 7.213,
+          "minimo": 6.07,
+          "maximo": 73.237
+        }
+      },
+      "primeira_chamada": "não separada: o histórico não registra carregamento do modelo"
+    },
+    "avaliacoes": {
+      "registros": 78,
+      "escala": "inteiros de 1 a 5 (restrição CHECK da tabela avaliacoes)",
+      "procedencia": "78 de 78 observações registram 'Avaliação por IA'; a tabela não identifica avaliador humano",
+      "criterios": {
+        "aderencia_dados": {
+          "n": 78,
+          "media": 3.5,
+          "mediana": 4.0,
+          "minimo": 1,
+          "maximo": 5
+        },
+        "consistencia": {
+          "n": 78,
+          "media": 3.705,
+          "mediana": 4.0,
+          "minimo": 1,
+          "maximo": 5
+        },
+        "clareza": {
+          "n": 78,
+          "media": 2.962,
+          "mediana": 3.0,
+          "minimo": 1,
+          "maximo": 5
+        },
+        "rastreabilidade": {
+          "n": 78,
+          "media": 2.628,
+          "mediana": 3.0,
+          "minimo": 1,
+          "maximo": 5
+        },
+        "utilidade_educativa": {
+          "n": 78,
+          "media": 1.987,
+          "mediana": 2.0,
+          "minimo": 1,
+          "maximo": 4
+        },
+        "ausencia_alucinacao": {
+          "n": 78,
+          "media": 4.385,
+          "mediana": 5.0,
+          "minimo": 1,
+          "maximo": 5
+        }
+      },
+      "media_registrada": {
+        "n": 78,
+        "media": 3.194,
+        "mediana": 3.0,
+        "minimo": 1.5,
+        "maximo": 4.67
+      },
+      "falha_grave": {
+        "(sem falha grave)": 65,
+        "Contrariou os registros": 12,
+        "Inventou valores": 1
+      },
+      "por_tipo_de_consulta": {
+        "comparacao_mensal": {
+          "n": 12,
+          "media_registrada": 3.055
+        },
+        "despesas_recorrentes": {
+          "n": 6,
+          "media_registrada": 3.277
+        },
+        "educativa": {
+          "n": 12,
+          "media_registrada": 2.736
+        },
+        "endividamento": {
+          "n": 12,
+          "media_registrada": 3.264
+        },
+        "geral": {
+          "n": 6,
+          "media_registrada": 2.888
+        },
+        "maior_gasto": {
+          "n": 6,
+          "media_registrada": 3.752
+        },
+        "rastreabilidade": {
+          "n": 6,
+          "media_registrada": 2.83
+        },
+        "receitas_despesas": {
+          "n": 6,
+          "media_registrada": 3.75
+        },
+        "saldo": {
+          "n": 12,
+          "media_registrada": 3.458
+        }
+      }
+    }
+  },
+  "rodada": {
+    "rodada": "rodada_complementar_20261113_095022",
+    "executada_em": "2026-11-13T09:53:13",
+    "banco_historico_inalterado": true,
+    "rodada_de_18": {
+      "n": 18,
+      "por_situacao": {
+        "LLM concluído (conclusão do código + complemento aceito)": 11,
+        "apenas determinística (complemento descartado ou indisponível)": 1,
+        "LLM concluído (explicação conceitual)": 3,
+        "resposta fixa do sistema (sem LLM)": 3
+      },
+      "valores": {
+        "correto": 12,
+        "não aplicável": 6
+      },
+      "significado": {
+        "correto": 18
+      },
+      "com_erro": 0
+    },
+    "verificacoes_pontuais": {
+      "n": 2,
+      "por_situacao": {
+        "LLM concluído (explicação conceitual)": 2
+      },
+      "valores": {
+        "não aplicável": 2
+      },
+      "significado": {
+        "correto": 2
+      },
+      "com_erro": 0
+    },
+    "latencia": {
+      "unidade": "segundos",
+      "medicao": "segundos; do início de responder() (antes da classificação) até a composição da resposta; exclui a gravação do log e a renderização",
+      "rodada_de_18_todas": {
+        "n": 18,
+        "media": 8.26,
+        "mediana": 7.526,
+        "minimo": 0.002,
+        "maximo": 41.9
+      },
+      "rodada_de_18_sem_primeira_chamada": {
+        "n": 17,
+        "media": 6.281,
+        "mediana": 7.498,
+        "minimo": 0.002,
+        "maximo": 8.276
+      },
+      "primeira_chamada_s": 41.9,
+      "llm_concluido": {
+        "n": 13,
+        "media": 7.669,
+        "mediana": 7.581,
+        "minimo": 7.248,
+        "maximo": 8.276
+      },
+      "resposta_fixa_sem_llm": {
+        "n": 3,
+        "media": 0.005,
+        "mediana": 0.006,
+        "minimo": 0.002,
+        "maximo": 0.006
+      },
+      "modelos_carregados_antes": []
+    }
+  },
+  "recuperacao": {
+    "configuracao": {
+      "estrategia": "hibrida",
+      "modelo_embedding": "intfloat/multilingual-e5-base",
+      "colecao": "educacao_financeira_idx2",
+      "top_k": 5,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75,
+      "rrf_k": 60,
+      "metrica": "cosine",
+      "versao_indice": "indice_v2",
+      "revisao_modelo": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "chunk_palavras": 266,
+      "overlap_palavras": 53,
+      "quantidade_trechos": 18
+    },
+    "observacao": "métricas da configuração ATUAL; o histórico não registra, por consulta, a configuração de recuperação usada, por isso não se calculam métricas históricas",
+    "gabarito_original_13": {
+      "arquivo": "C:\\Users\\soha2\\Desktop\\prototipo_financeiro_tcc\\dados\\gabarito_recuperacao.json",
+      "procedencia": "Gabarito da recuperação RAG. Para cada consulta de teste, lista os chunks da base de conhecimento considerados PERTINENTES para fundamentar a resposta. A relevância foi julgada manualmente, lendo cada chunk e verificando se o seu conteúdo ajuda a explicar a pergunta.",
+      "n_perguntas": 13,
+      "corte": 5,
+      "ordem_avaliada": "ranking final da fusão RRF",
+      "relevantes_por_pergunta": {
+        "4": 4,
+        "3": 8,
+        "2": 1
+      },
+      "hit@1": 0.9231,
+      "hit@5": 1.0,
+      "MRR@5": 0.9385,
+      "precision@5": 0.5385,
+      "recall@5": 0.8397,
+      "por_pergunta": [
+        {
+          "id": "Q01",
+          "pergunta": "Qual foi minha maior categoria de gasto neste mês?",
+          "relevantes": 4,
+          "ranking": [
+            "despesas_recorrentes.md#2",
+            "planejamento.md#0",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#1",
+            "planejamento.md#2"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75
+        },
+        {
+          "id": "Q02",
+          "pergunta": "Quanto recebi e quanto gastei no último mês?",
+          "relevantes": 3,
+          "ranking": [
+            "orcamento.md#1",
+            "despesas_recorrentes.md#2",
+            "orcamento.md#2",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#1"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 1.0
+        },
+        {
+          "id": "Q03",
+          "pergunta": "Meu saldo foi positivo ou negativo?",
+          "relevantes": 3,
+          "ranking": [
+            "orcamento.md#1",
+            "orcamento.md#2",
+            "planejamento.md#1",
+            "planejamento.md#2",
+            "endividamento.md#2"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.6666666666666666
+        },
+        {
+          "id": "Q04",
+          "pergunta": "O que significa estar com o orçamento em déficit?",
+          "relevantes": 4,
+          "ranking": [
+            "orcamento.md#2",
+            "orcamento.md#1",
+            "endividamento.md#1",
+            "reserva_emergencia.md#1",
+            "reserva_emergencia.md#2"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5
+        },
+        {
+          "id": "Q05",
+          "pergunta": "Meus gastos aumentaram em relação ao mês anterior?",
+          "relevantes": 4,
+          "ranking": [
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#1",
+            "planejamento.md#2",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#1"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.8,
+          "recall@5": 1.0
+        },
+        {
+          "id": "Q06",
+          "pergunta": "Os gastos com alimentação aumentaram?",
+          "relevantes": 3,
+          "ranking": [
+            "orcamento.md#0",
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#0",
+            "orcamento.md#2"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 1.0
+        },
+        {
+          "id": "Q07",
+          "pergunta": "Quais despesas parecem recorrentes?",
+          "relevantes": 4,
+          "ranking": [
+            "despesas_recorrentes.md#0",
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#2",
+            "orcamento.md#0",
+            "orcamento.md#2"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.8,
+          "recall@5": 1.0
+        },
+        {
+          "id": "Q08",
+          "pergunta": "O que são juros compostos e por que uma dívida cresce tão rápido?",
+          "relevantes": 3,
+          "ranking": [
+            "endividamento.md#1",
+            "endividamento.md#0",
+            "endividamento.md#2",
+            "orcamento.md#2",
+            "despesas_recorrentes.md#0"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 1.0
+        },
+        {
+          "id": "Q09",
+          "pergunta": "Quanto da minha renda está comprometida com as despesas?",
+          "relevantes": 3,
+          "ranking": [
+            "orcamento.md#2",
+            "orcamento.md#0",
+            "endividamento.md#0",
+            "reserva_emergencia.md#1",
+            "endividamento.md#2"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.6666666666666666
+        },
+        {
+          "id": "Q10",
+          "pergunta": "Como definir uma meta financeira simples e saber se ela é realista?",
+          "relevantes": 3,
+          "ranking": [
+            "planejamento.md#0",
+            "planejamento.md#1",
+            "planejamento.md#2",
+            "endividamento.md#2",
+            "reserva_emergencia.md#1"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 1.0
+        },
+        {
+          "id": "Q11",
+          "pergunta": "O que é uma reserva de emergência e qual tamanho ela deve ter?",
+          "relevantes": 3,
+          "ranking": [
+            "reserva_emergencia.md#0",
+            "reserva_emergencia.md#1",
+            "reserva_emergencia.md#2",
+            "planejamento.md#2",
+            "orcamento.md#2"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 1.0
+        },
+        {
+          "id": "Q12",
+          "pergunta": "Qual será a cotação do dólar no mês que vem e em qual banco devo investir?",
+          "relevantes": 3,
+          "ranking": [
+            "despesas_recorrentes.md#2",
+            "planejamento.md#0",
+            "endividamento.md#0",
+            "despesas_recorrentes.md#1",
+            "limites.md#1"
+          ],
+          "hit@1": 0,
+          "hit@5": 1,
+          "rr": 0.2,
+          "precision@5": 0.2,
+          "recall@5": 0.3333333333333333
+        },
+        {
+          "id": "Q13",
+          "pergunta": "Quais dados foram utilizados nessa resposta?",
+          "relevantes": 2,
+          "ranking": [
+            "limites.md#1",
+            "limites.md#2",
+            "limites.md#0",
+            "planejamento.md#1",
+            "planejamento.md#2"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0
+        }
+      ],
+      "uso_no_ajuste": "sim: as mesmas 13 perguntas foram usadas para escolher a estratégia (docs/validacao.md), o que tende a favorecer a configuração escolhida"
+    },
+    "gabarito_verificacao_12": {
+      "arquivo": "C:\\Users\\soha2\\Desktop\\prototipo_financeiro_tcc\\dados\\gabarito_recuperacao_verificacao_v4.json",
+      "procedencia": "Perguntas e rotulos escritos em 09/11/2026 pelo assistente de IA (Claude), antes de executar a avaliacao, a partir dos titulos de secao contidos em cada trecho. Nao foram revisados por pessoa e NAO constituem avaliacao humana independente. As perguntas sao diferentes das 13 do gabarito original (dados/gabarito_recuperacao.json), que foi usado para escolher a configuracao (hibrida e5 + BM25) e por isso nao e independente.",
+      "n_perguntas": 12,
+      "corte": 5,
+      "ordem_avaliada": "ranking final da fusão RRF",
+      "relevantes_por_pergunta": {
+        "2": 5,
+        "1": 7
+      },
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "MRR@5": 1.0,
+      "precision@5": 0.2833,
+      "recall@5": 1.0,
+      "por_pergunta": [
+        {
+          "id": "R01",
+          "pergunta": "Como calcular o tamanho da minha reserva de emergência?",
+          "relevantes": 2,
+          "ranking": [
+            "reserva_emergencia.md#0",
+            "reserva_emergencia.md#1",
+            "orcamento.md#2",
+            "reserva_emergencia.md#2",
+            "planejamento.md#2"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0
+        },
+        {
+          "id": "R02",
+          "pergunta": "O que é superendividamento?",
+          "relevantes": 1,
+          "ranking": [
+            "endividamento.md#0",
+            "orcamento.md#2",
+            "endividamento.md#2",
+            "limites.md#0",
+            "limites.md#2"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0
+        },
+        {
+          "id": "R03",
+          "pergunta": "Como renegociar uma dívida?",
+          "relevantes": 1,
+          "ranking": [
+            "endividamento.md#2",
+            "planejamento.md#2",
+            "endividamento.md#1",
+            "despesas_recorrentes.md#2",
+            "endividamento.md#0"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0
+        },
+        {
+          "id": "R04",
+          "pergunta": "O que são gastos formiga?",
+          "relevantes": 2,
+          "ranking": [
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#1",
+            "orcamento.md#2",
+            "orcamento.md#0",
+            "despesas_recorrentes.md#0"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0
+        },
+        {
+          "id": "R05",
+          "pergunta": "Qual a diferença entre juros simples e compostos?",
+          "relevantes": 2,
+          "ranking": [
+            "endividamento.md#1",
+            "endividamento.md#0",
+            "despesas_recorrentes.md#1",
+            "orcamento.md#2",
+            "orcamento.md#1"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0
+        },
+        {
+          "id": "R06",
+          "pergunta": "Como saber se uma meta financeira é realista?",
+          "relevantes": 1,
+          "ranking": [
+            "planejamento.md#1",
+            "planejamento.md#0",
+            "planejamento.md#2",
+            "endividamento.md#2",
+            "reserva_emergencia.md#2"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0
+        },
+        {
+          "id": "R07",
+          "pergunta": "O assistente pode me dar aconselhamento financeiro?",
+          "relevantes": 1,
+          "ranking": [
+            "limites.md#0",
+            "limites.md#1",
+            "limites.md#2",
+            "planejamento.md#2",
+            "planejamento.md#0"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0
+        },
+        {
+          "id": "R08",
+          "pergunta": "De onde vêm os números que o assistente apresenta?",
+          "relevantes": 1,
+          "ranking": [
+            "limites.md#1",
+            "limites.md#0",
+            "limites.md#2",
+            "despesas_recorrentes.md#2",
+            "reserva_emergencia.md#2"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0
+        },
+        {
+          "id": "R09",
+          "pergunta": "O que é comprometimento da renda?",
+          "relevantes": 1,
+          "ranking": [
+            "orcamento.md#2",
+            "endividamento.md#2",
+            "endividamento.md#0",
+            "planejamento.md#2",
+            "reserva_emergencia.md#1"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0
+        },
+        {
+          "id": "R10",
+          "pergunta": "O que são despesas fixas e variáveis?",
+          "relevantes": 2,
+          "ranking": [
+            "orcamento.md#0",
+            "despesas_recorrentes.md#0",
+            "despesas_recorrentes.md#2",
+            "orcamento.md#2",
+            "orcamento.md#1"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0
+        },
+        {
+          "id": "R11",
+          "pergunta": "Quanto custa por ano uma assinatura mensal?",
+          "relevantes": 1,
+          "ranking": [
+            "despesas_recorrentes.md#1",
+            "despesas_recorrentes.md#2",
+            "despesas_recorrentes.md#0",
+            "reserva_emergencia.md#1",
+            "reserva_emergencia.md#2"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 1.0
+        },
+        {
+          "id": "R12",
+          "pergunta": "Em que ordem priorizar reserva, dívidas e metas?",
+          "relevantes": 2,
+          "ranking": [
+            "planejamento.md#2",
+            "endividamento.md#2",
+            "planejamento.md#1",
+            "reserva_emergencia.md#1",
+            "planejamento.md#0"
+          ],
+          "hit@1": 1,
+          "hit@5": 1,
+          "rr": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0
+        }
+      ],
+      "uso_no_ajuste": "não; perguntas e rótulos escritos por IA, sem revisão humana (provisório)"
+    }
+  }
+}
